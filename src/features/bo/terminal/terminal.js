@@ -24,6 +24,8 @@ const terminalMarkup = html`
 let terminal = null;
 
 function makeDraggable(handle) {
+  handle.onmousedown = (event) => event.preventDefault();
+
   handle.onpointerdown = (event) => {
     if (event.target.closest('button')) return;
     handle.setPointerCapture(event.pointerId);

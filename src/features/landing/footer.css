@@ -11,7 +11,7 @@
   text-decoration: none;
 }
 
-.out {
+a > .out {
   width: 9px;
   height: 9px;
   margin-left: 6px;
