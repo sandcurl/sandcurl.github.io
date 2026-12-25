@@ -1,0 +1,15 @@
+import './window/window.js';
+import './layout/layout.js';
+import './overlays/overlays.js';
+import './explorer/explorer.js';
+import './files/file-tabs.js';
+import './files/breadcrumbs.js';
+import './project/project.js';
+import './changes/changes.js';
+import './review/review.js';
+import './search/search.js';
+import './terminal/terminal.js';
+import './skills/skills-dialog.js';
+import './settings/settings.js';
+import './sessions/session-tabs.js';
+import './composer/composer.js';

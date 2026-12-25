@@ -1,0 +1,34 @@
+.dragging,
+.dragging * {
+  cursor: grabbing !important;
+}
+
+.dragging .tree button {
+  background: none;
+}
+
+.tree .gone {
+  display: none;
+}
+
+.dragging .tree .band {
+  background: #151c2b;
+  color: #fff;
+}
+
+.ghost {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 1px 8px 1px 10px;
+  border-radius: 2px;
+  background: #202327;
+  pointer-events: none;
+}
+
+.root.at,
+.tree .at {
+  background: #202327;
+}

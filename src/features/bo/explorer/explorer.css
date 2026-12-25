@@ -1,0 +1,62 @@
+.files {
+  width: 204px;
+  flex: none;
+}
+
+.files .tree {
+  flex: 1;
+  overflow: auto;
+  padding: 6px;
+}
+
+.files .tree button {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  border-radius: 7px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  padding-left: calc(8px + var(--d, 0) * 16px);
+}
+
+.files .tree button:hover {
+  background: #262626;
+}
+
+.files .tree [aria-current='true'] {
+  background: #343434;
+}
+
+.files .tree .m {
+  color: #f5a524;
+}
+
+.fbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 6px 7px 7px;
+  border-bottom: 1px solid #252525;
+}
+
+.fbar .find {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.fbar button {
+  padding: 5px;
+  border-radius: 6px;
+  color: #9a9a9a;
+  display: inline-flex;
+}
+
+.fbar button:hover {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.fbar .ic {
+  width: 14px;
+  height: 14px;
+}

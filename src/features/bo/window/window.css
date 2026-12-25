@@ -1,0 +1,50 @@
+#w-bo {
+  --k: #e8a0bf;
+  --s: #8fdca6;
+  --n: #7fd6e4;
+  --f: #6db4f2;
+  --o: #ececec;
+  --y: #a7a2e6;
+  --c: #7a7a7a;
+  background: #141414;
+  color: #ececec;
+  font:
+    400 13px/19px Inter,
+    sans-serif;
+  position: fixed;
+}
+
+.bo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 7px;
+  padding: 0 8px 8px;
+  position: relative;
+}
+
+.bo > section {
+  border: 1px solid #2d2d2d;
+  border-radius: 12px;
+  background: #1b1b1b;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.edit {
+  flex: 1.25;
+}
+
+.chat {
+  flex: 1;
+  position: relative;
+}
+
+.bo.nofiles .files,
+.bo.code .chat,
+.bo.talk .edit {
+  display: none !important;
+}

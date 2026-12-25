@@ -1,0 +1,72 @@
+.pside .pfile {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: #b4b4b4;
+  font-size: 13px;
+}
+
+.pside .pfile:hover {
+  background: #181818;
+  color: #fff;
+}
+
+.pside [aria-current='true'] {
+  background: #242424 !important;
+  color: #fff !important;
+}
+
+.pfile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ptabs {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.ptab {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  border-radius: 6px;
+  color: #8b8b8b;
+}
+
+.ptab button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 8px;
+  height: 100%;
+}
+
+.ptab .x {
+  padding: 0 6px 0 2px;
+}
+
+.ptab .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.ptab.sel {
+  background: #242424;
+  color: #fff;
+}
+
+.ptab button:hover {
+  color: #fff;
+}
+
+.pmenu {
+  right: 10px;
+  top: 40px;
+}

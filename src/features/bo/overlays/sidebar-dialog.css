@@ -1,0 +1,92 @@
+.klist p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 8px;
+  font-size: 12px;
+  color: #9a9a9a;
+}
+
+.bkit {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+}
+
+.bkit aside {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #2d2d2d;
+}
+
+.klist {
+  overflow: auto;
+  padding: 6px;
+  scrollbar-width: none;
+}
+
+.klist > button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 7px;
+}
+
+.klist > button span {
+  min-width: 0;
+}
+
+.klist small {
+  display: block;
+  color: #8f8f8f;
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.klist .no {
+  padding: 4px 8px;
+}
+
+.klist > button:hover {
+  background: #272727;
+}
+
+.klist .sel {
+  background: #343434 !important;
+}
+
+.klist .offed {
+  opacity: 0.5;
+}
+
+.kform {
+  overflow: auto;
+  min-width: 0;
+}
+
+.kform > div {
+  padding: 16px;
+  display: grid;
+  gap: 3px;
+}
+
+.kform > div + div {
+  border-top: 1px solid #2d2d2d;
+}
+
+.kform b {
+  font-weight: 500;
+}
+
+.kform small {
+  color: #9a9a9a;
+  font-size: 12px;
+}
+
+.kform .field {
+  margin: 5px 0;
+}

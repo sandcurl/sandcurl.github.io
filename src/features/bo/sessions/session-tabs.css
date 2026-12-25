@@ -1,0 +1,15 @@
+.rename {
+  background: #0007;
+  border: 1px solid #4a90e2;
+  border-radius: 3px;
+  outline: 0;
+  padding: 0 8px;
+  color: #fff;
+  width: 130px;
+  margin: 0 0 0 6px;
+}
+
+.bmore .ic {
+  stroke-width: 2;
+  stroke-linecap: round;
+}

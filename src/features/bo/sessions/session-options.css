@@ -1,0 +1,37 @@
+.bsession {
+  width: min(404px, calc(100% - 16px));
+}
+
+.bcard progress {
+  flex: 1;
+  height: 6px;
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #303030;
+}
+
+.bcard progress::-webkit-progress-bar {
+  background: #303030;
+}
+
+.bcard progress::-webkit-progress-value {
+  background: #8a8a8a;
+}
+
+.bcard progress::-moz-progress-bar {
+  background: #8a8a8a;
+}
+
+.srows {
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.srows > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+}

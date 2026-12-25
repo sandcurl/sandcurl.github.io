@@ -1,0 +1,44 @@
+.tview {
+  display: flex;
+  gap: 14px;
+  color: #6b6f76;
+}
+
+.tview button:hover,
+.tview [aria-pressed='true'] {
+  color: #fff;
+}
+
+.mdview {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 22px 26px 22px 8px;
+  color: #d4d4d4;
+}
+
+.mdview h2 {
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 22px;
+}
+
+.mdview p {
+  margin-bottom: 22px;
+  max-width: 76ch;
+}
+
+.mdview code {
+  background: #2a2c30;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.mdview .empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  max-width: none;
+  color: #6b6f76;
+}

@@ -1,0 +1,126 @@
+.btabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  color: #8f8f8f;
+  min-height: 36px;
+  font-size: 12.5px;
+  border-bottom: 1px solid #252525;
+}
+
+.btabs .ic,
+.btabs .fi {
+  width: 14px;
+  height: 14px;
+}
+
+.btabs .nav {
+  display: flex;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.btabs .nav button {
+  padding: 4px;
+  border-radius: 5px;
+  color: #8f8f8f;
+}
+
+.btabs .nav button:not(:disabled):hover {
+  color: #fff;
+  background: #2a2a2a;
+}
+
+.btabs .nav button:disabled {
+  color: #4f4f4f;
+  cursor: default;
+}
+
+.btabs span {
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.btabs span button:first-child {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px 4px 8px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btabs .x {
+  padding: 4px 7px 4px 4px;
+}
+
+.btabs .sel {
+  background: #343434;
+  color: #fff;
+}
+
+.btabs .face {
+  width: 18px;
+  height: 12px;
+  flex: none;
+  overflow: visible;
+}
+
+.btabs .r {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  padding-right: 2px;
+  align-items: center;
+}
+
+.btabs .r button {
+  padding: 4px;
+  border-radius: 5px;
+}
+
+.btabs .r button:hover {
+  color: #fff;
+  background: #2a2a2a;
+}
+
+.btabs s {
+  width: 1px;
+  height: 16px;
+  background: #333;
+  flex: none;
+}
+
+.edit .btabs {
+  overflow: hidden;
+}
+
+.chat .btabs {
+  padding-right: 6px;
+}
+
+.tabrow {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tabrow > span {
+  flex: none;
+}
+
+.btabs b {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btabs .r [aria-expanded='true'] {
+  background: #343434;
+  color: #fff;
+}

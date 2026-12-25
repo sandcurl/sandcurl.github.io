@@ -1,0 +1,70 @@
+.ctop b {
+  font-weight: 500;
+}
+
+.commit {
+  width: min(320px, calc(100% - 16px));
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.ctop,
+.cend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cend {
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.ctop button {
+  color: #9a9a9a;
+}
+
+.ctop button:hover {
+  color: #fff;
+}
+
+.commit label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commit label span {
+  flex: 1;
+}
+
+.commit em {
+  font-style: normal;
+}
+
+.commit em.m {
+  color: #f5a524;
+}
+
+.commit em.a,
+.commit .g {
+  color: #6fcf7f;
+}
+
+.commit .r {
+  color: #ff8b80;
+}
+
+.commit i {
+  font-style: normal;
+}
+
+.commit input {
+  accent-color: #4d7cf0;
+}
+
+.rbtn.wide {
+  justify-content: center;
+  padding: 6px;
+}

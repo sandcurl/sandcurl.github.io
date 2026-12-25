@@ -1,0 +1,49 @@
+.review {
+  flex: 1;
+  overflow: auto;
+}
+
+.rbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  color: #a8a8a8;
+  flex-wrap: wrap;
+}
+
+.rbar b {
+  color: #fff;
+  font-weight: 500;
+}
+
+.rbar .r {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.file {
+  margin: 4px 10px 12px;
+  border: 1px solid #303030;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.file .rbar {
+  background: #222;
+}
+
+.file .diff {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+
+.none {
+  padding: 36px;
+  text-align: center;
+  color: #9a9a9a;
+}

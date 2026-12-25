@@ -1,0 +1,203 @@
+.canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  scrollbar-width: none;
+  background: radial-gradient(#262626 1px, transparent 1.2px) 0 0 / 22px 22px;
+}
+
+.graph {
+  position: relative;
+  flex: none;
+  width: 700px;
+  height: 536px;
+  margin: auto;
+}
+
+.graph > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.graph path {
+  transition: opacity 0.2s;
+}
+
+.card {
+  position: absolute;
+  background: #202020;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #363636;
+  transition:
+    opacity 0.2s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+  overflow: hidden;
+  text-align: left;
+}
+
+.card.sel,
+.card.run {
+  box-shadow: 0 0 0 1.5px #e6e6e6;
+  background: #282828;
+}
+
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #303030;
+}
+
+.card header i {
+  font-style: normal;
+  background: #474747;
+  border-radius: 4px;
+  min-width: 20px;
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.card header em {
+  font-style: normal;
+  font-weight: 400;
+  color: #8a8a8a;
+  margin: 0;
+}
+
+.card .params {
+  padding: 6px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  font:
+    12px/18px Plex,
+    monospace;
+  color: #a6a6a6;
+}
+
+.card pre {
+  font:
+    12.5px/20px Plex,
+    monospace;
+  padding: 8px 12px 10px 4px;
+}
+
+.card pre span.r {
+  display: flex;
+  align-items: center;
+}
+
+.card pre span.r:before {
+  content: attr(data-n);
+  color: #6f6f6f;
+  width: 24px;
+  text-align: right;
+  margin-right: 11px;
+  flex: none;
+}
+
+.card button.jump {
+  font:
+    500 11px/17px Inter,
+    sans-serif;
+  margin-left: auto;
+  border-radius: 4px;
+  padding: 0 6px;
+  background: #333;
+  color: #ccc;
+}
+
+.card button.jump:hover {
+  filter: brightness(1.2);
+}
+
+.card button.jump.loop {
+  background: #1b3550;
+  color: #6bb4f8;
+}
+
+.card button.jump.cond {
+  background: #43340f;
+  color: #f0ac33;
+}
+
+.card u {
+  text-underline-offset: 4px;
+  text-decoration-color: #8a8a8a;
+}
+
+.card u.loop {
+  text-decoration-color: #0a93ff;
+}
+
+.card u.cond {
+  text-decoration-color: #f0ac33;
+}
+
+.faint {
+  opacity: 0.2;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #a0a0a0;
+  padding: 9px 12px;
+  border-top: 1px solid #262626;
+}
+
+.legend span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.legend i {
+  font-style: normal;
+  background: #3a3a3a;
+  color: #ddd;
+  border-radius: 4px;
+  font-size: 11.5px;
+  line-height: 18px;
+  padding: 0 7px;
+}
+
+.legend svg {
+  width: 26px;
+  height: 8px;
+  stroke-width: 1.6;
+  fill: none;
+}
+
+.card .edit-at {
+  margin-left: auto;
+  color: #8a8a8a;
+  font-weight: 400;
+}
+
+.card .edit-at:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card u[data-jump] {
+  cursor: pointer;
+}
+
+.pempty {
+  margin: auto;
+  color: #8a8a8a;
+}

@@ -1,0 +1,88 @@
+.rows {
+  margin-top: 40px;
+}
+
+.rows a[aria-expanded] {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 20px;
+  align-items: center;
+  padding: 13px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rows a[aria-expanded] svg {
+  display: block;
+  justify-self: center;
+  width: 28px;
+  height: auto;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.src {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-left: 50px;
+  font-size: 15px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s var(--move),
+    opacity 0.2s,
+    visibility 0.3s;
+}
+
+.src a {
+  overflow: hidden;
+  width: max-content;
+  color: inherit;
+  text-decoration: none;
+}
+
+[aria-expanded='true'] ~ .src {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  margin-top: -9px;
+  padding-bottom: 13px;
+}
+
+.rows li {
+  transition: opacity 0.2s;
+}
+
+.on .rows li:not(:has([aria-expanded='true'])) {
+  opacity: 0.55;
+}
+
+.rows span {
+  text-wrap: pretty;
+}
+
+.lit {
+  outline: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: 9px;
+}
+
+@media (hover: hover) {
+  .rows:hover li:not(:hover) {
+    opacity: 0.45;
+  }
+
+  .rows li:hover,
+  .on .rows li:hover {
+    opacity: 1 !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  .rows span {
+    text-wrap: wrap;
+  }
+
+  .rows a[aria-expanded] {
+    column-gap: 14px;
+  }
+}

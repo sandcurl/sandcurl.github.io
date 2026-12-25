@@ -1,0 +1,27 @@
+.film {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 4px 0 14px;
+  border-radius: 10px;
+  background: #111;
+  object-fit: cover;
+  transition: opacity 0.3s;
+}
+
+@starting-style {
+  .film {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .film + .src {
+    margin: 0 0 8px;
+    padding: 0 !important;
+  }
+
+  .film + .src a {
+    padding: 11px 0;
+  }
+}

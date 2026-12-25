@@ -1,0 +1,12 @@
+.tabrow,
+.ttabs {
+  overflow: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--l, 0px),
+    #000 calc(100% - var(--r, 0px)),
+    transparent
+  );
+}

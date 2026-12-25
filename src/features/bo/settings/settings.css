@@ -1,0 +1,20 @@
+.bset {
+  height: min(360px, 100%);
+}
+
+.srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.srow small {
+  display: block;
+}
+
+.srow .bsel {
+  min-width: 190px;
+}

@@ -1,0 +1,50 @@
+.pal {
+  left: 50%;
+  top: 26%;
+  width: min(520px, 84%);
+  translate: -50% 0;
+}
+
+.pal label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #6b6f76;
+  padding: 0 8px;
+}
+
+.pal input {
+  flex: 1;
+  background: none;
+  border: 0;
+  outline: 0;
+  color: #fff;
+  min-width: 0;
+}
+
+.pal button {
+  justify-content: flex-start;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.pal button.sel {
+  background: #1c1f23;
+}
+
+.pal .hint {
+  display: block;
+  padding: 8px 8px 0;
+  margin-top: 8px;
+  border-top: 1px solid #1f2327;
+  color: #6b6f76;
+  font-size: 12.5px;
+}
+
+.pal .hint span {
+  color: #c8ccd2;
+}
+
+.pal button kbd {
+  margin-left: auto;
+}

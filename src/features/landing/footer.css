@@ -1,0 +1,56 @@
+.more {
+  display: flex;
+  gap: 20px;
+  padding: 0 14px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.more a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.out {
+  width: 9px;
+  height: 9px;
+  margin-left: 6px;
+  fill: none;
+  stroke: #e89400;
+  stroke-width: 1.6;
+  transition: transform 0.15s var(--move);
+}
+
+#back {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+}
+
+#back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #e89400;
+  stroke-width: 1.4;
+}
+
+@media (hover: hover) {
+  a:hover > .out {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .more {
+    gap: 24px;
+    width: 100%;
+    max-width: 480px;
+    padding: 0 0 20px;
+  }
+
+  .more a {
+    padding: 12px 0;
+  }
+}

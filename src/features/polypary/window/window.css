@@ -1,0 +1,104 @@
+#w-polypary {
+  --k: #e8a0bf;
+  --s: #8fdca6;
+  --n: #7fd6e4;
+  --f: #6db4f2;
+  --o: #ececec;
+  --y: #a7a2e6;
+  --c: #7a7a7a;
+  background: #080808;
+  color: #ececec;
+  font:
+    500 13px/19px Inter,
+    sans-serif;
+  flex-direction: row;
+}
+
+.pside {
+  width: 180px;
+  padding: 14px 10px;
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+
+.pside.collapsed {
+  display: none;
+}
+
+.ptop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 4px 14px 6px;
+  color: #7c7c7c;
+}
+
+.ptop .pside-btn {
+  padding: 4px;
+  border-radius: 6px;
+  color: #8b8b8b;
+}
+
+.ptop .pside-btn:hover {
+  color: #fff;
+  background: #202020;
+}
+
+.pmain {
+  flex: 1;
+  min-width: 0;
+  margin: 8px 8px 8px 0;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.pside.collapsed + .pmain {
+  margin-left: 8px;
+}
+
+.pbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  color: #8b8b8b;
+}
+
+.pbar .pactions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pbar .pactions button {
+  padding: 5px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pbar .pactions .ic {
+  width: 14px;
+  height: 14px;
+}
+
+.pbar .pactions button:hover {
+  color: #fff;
+  background: #242424;
+}
+
+.pshow {
+  padding: 5px;
+}
+
+.pside.collapsed + .pmain .pbar {
+  padding-left: 12px;
+}

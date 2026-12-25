@@ -1,0 +1,22 @@
+.menus {
+  display: flex;
+  margin: 0 -4px 12px 0;
+  color: #7e838a;
+  font-size: 13.5px;
+}
+
+.menus button {
+  padding: 0 9px;
+  border-radius: 2px;
+  position: relative;
+}
+
+.menus button:hover,
+.menus [aria-expanded='true'] {
+  background: #1c1f23;
+  color: #fff;
+}
+
+.menus .ic {
+  margin: 3px 0;
+}

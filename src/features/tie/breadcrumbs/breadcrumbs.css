@@ -1,0 +1,44 @@
+.crumb {
+  color: #6b6f76;
+  padding: 10px 8px 0;
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.crumb button {
+  border-radius: 2px;
+}
+
+.crumb .sep {
+  width: 3ch;
+  text-align: center;
+  border-radius: 6px;
+  color: #45494e;
+}
+
+.crumb button:hover,
+.crumb [aria-expanded='true'] {
+  background: #181b1e;
+  color: #fff;
+}
+
+.pop.browse {
+  overflow: auto;
+}
+
+.browse button span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.browse .sel {
+  background: #1c1f23;
+  color: #fff;
+}
+
+.crumb b {
+  font-weight: 400;
+  color: #fff;
+}

@@ -1,0 +1,97 @@
+@font-face {
+  font-family: Inter;
+  src: url(/fonts/inter-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: JetBrains;
+  src: url(/fonts/jetbrains-mono-latin-400-normal.woff2);
+}
+
+@font-face {
+  font-family: Plex;
+  src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font:
+    17px/1.45 'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg, #fff);
+  color: var(--fg, #111);
+  overflow: hidden;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  --move: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid #4fa3ff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+code {
+  font: inherit;
+}
+
+@media (max-width: 1000px) {
+  body {
+    background: #141414;
+    color: #ececec;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

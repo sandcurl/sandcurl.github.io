@@ -1,0 +1,63 @@
+.bterm {
+  position: absolute;
+  z-index: 7;
+  right: 24px;
+  bottom: 24px;
+  width: min(480px, calc(100% - 32px));
+  height: 260px;
+  min-width: 260px;
+  min-height: 140px;
+  resize: both;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #161616;
+  border: 1px solid #383838;
+  border-radius: 12px;
+  box-shadow: 0 18px 44px #000a;
+  font:
+    12.5px/19px Plex,
+    monospace;
+}
+
+.bterm header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 7px 0 13px;
+  cursor: grab;
+  font:
+    12px Inter,
+    sans-serif;
+  color: #9a9a9a;
+  touch-action: none;
+  user-select: none;
+  flex: none;
+}
+
+.bterm .out {
+  overflow: auto;
+  padding: 0 13px;
+  white-space: pre-wrap;
+  scrollbar-width: none;
+}
+
+.bterm label {
+  display: flex;
+  gap: 1ch;
+  padding: 0 13px 12px;
+}
+
+.bterm label span {
+  color: #8f8f8f;
+}
+
+.bterm input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  padding: 0;
+}

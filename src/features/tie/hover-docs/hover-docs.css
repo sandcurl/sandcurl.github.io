@@ -1,0 +1,17 @@
+.pop.doc {
+  pointer-events: none;
+  max-width: 420px;
+  padding: 10px 14px;
+  line-height: 1.45;
+}
+
+.pop.doc p {
+  white-space: normal;
+  display: block;
+  padding: 0;
+}
+
+.pop.doc .doc-desc {
+  margin-top: 6px;
+  color: #9aa0a6;
+}

@@ -1,0 +1,56 @@
+[aria-expanded='true'] .caret {
+  animation: blink 1.12s steps(1) infinite;
+}
+
+.typing [aria-expanded='true'] .caret {
+  animation: none;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.poly g {
+  transition:
+    transform 0.38s var(--move),
+    opacity 0.16s;
+}
+
+.poly path {
+  transition: opacity 0.16s;
+}
+
+.poly .w {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.poly.apart .b0 {
+  transform: translateY(-13px);
+}
+
+.poly.apart .b1 {
+  transform: translate(-20px, 13px);
+}
+
+.poly.apart .b2 {
+  transform: translate(20px, 13px);
+}
+
+.poly.apart .w {
+  opacity: 1;
+  transition-delay: 0.16s;
+}
+
+.poly.run g {
+  opacity: 0.28;
+}
+
+.poly.run g.now {
+  opacity: 1;
+}

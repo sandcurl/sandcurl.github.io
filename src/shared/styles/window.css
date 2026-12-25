@@ -1,0 +1,100 @@
+:root {
+  --w: min(100vw - 540px, 1240px);
+  --h: min(100vh - 40px, max(480px, var(--w) / 1.6));
+  --gap: calc((100vh - var(--h)) / 2);
+}
+
+.win {
+  position: fixed;
+  z-index: 4;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+  width: var(--w);
+  height: var(--h);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px #00000066,
+    0 22px 60px #0000003b;
+  transform: translateX(calc(-100% - 60px));
+  visibility: hidden;
+  transition:
+    transform 0.5s var(--move),
+    visibility 0s 0.5s,
+    width 0.3s var(--move),
+    height 0.3s var(--move);
+  display: flex;
+  flex-direction: column;
+  letter-spacing: 0;
+}
+
+.win.show {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.5s var(--move),
+    width 0.3s var(--move),
+    height 0.3s var(--move);
+}
+
+.win.wide {
+  width: calc(100vw - 40px);
+  height: calc(100vh - 40px);
+  z-index: 6;
+}
+
+.lights {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.lights > * {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.lights button.shut {
+  background: #ff5f57;
+}
+
+.lights button.shut:after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px -14px -14px;
+}
+
+.lights button.shut:hover:before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background:
+    linear-gradient(45deg, transparent 42%, #5c0000 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, #5c0000 42% 58%, transparent 58%);
+}
+
+.lights .min {
+  background: #febc2e;
+}
+
+.lights button.zoom-win {
+  background: #28c840;
+}
+
+.lights button.zoom-win:hover:before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid #0b4a16;
+  border-radius: 1px;
+}
+
+@media (max-width: 1000px) {
+  .win {
+    display: none;
+  }
+}

@@ -1,0 +1,17 @@
+import './window/window.js';
+import './explorer/explorer.js';
+import './explorer/explorer-dragging.js';
+import './tabs/tabs.js';
+import './tabs/tab-dragging.js';
+import './markdown-preview/markdown-preview.js';
+import './breadcrumbs/breadcrumbs.js';
+import './minimap/minimap.js';
+import './status-bar/status-bar.js';
+import './popup/popup.js';
+import './menu-bar/menu-bar.js';
+import './commands/editing-commands.js';
+import './commands/shortcuts.js';
+import './find/find.js';
+import './palette/palette.js';
+import './settings/settings.js';
+import './hover-docs/hover-docs.js';

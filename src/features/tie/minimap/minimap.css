@@ -1,0 +1,23 @@
+.tmap {
+  display: none;
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  margin-top: var(--pt);
+  top: var(--pt);
+  right: 8px;
+  z-index: 2;
+  width: 96px;
+  background: #0d1013;
+  cursor: default;
+  touch-action: none;
+}
+
+.wide .tmap {
+  display: block;
+}
+
+#w-tie.wide .ed pre {
+  padding-right: 120px;
+}

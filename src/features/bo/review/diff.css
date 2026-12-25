@@ -1,0 +1,46 @@
+.diff {
+  font:
+    12px/20px Plex,
+    monospace;
+  border: 1px solid #363636;
+  border-radius: 7px;
+  padding: 4px 0;
+  background: #222;
+  overflow: auto;
+  scrollbar-width: none;
+  color: #ececec;
+}
+
+.diff div {
+  white-space: pre;
+  padding: 0 10px 0 26px;
+  position: relative;
+  min-width: max-content;
+}
+
+.diff div:before {
+  content: attr(data-s);
+  position: absolute;
+  left: 10px;
+}
+
+.diff .g {
+  background: #263427;
+}
+
+.diff .g:before {
+  color: #6fcf7f;
+}
+
+.diff .r {
+  background: #3d2524;
+}
+
+.diff .r:before {
+  color: #ff8b80;
+}
+
+.diff .r,
+.diff .g {
+  display: block;
+}

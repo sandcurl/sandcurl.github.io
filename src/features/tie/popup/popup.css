@@ -1,0 +1,39 @@
+.pop {
+  position: absolute;
+  z-index: 5;
+  background: #0d1013;
+  border: 1px solid #2f3136;
+  padding: 10px 12px;
+  box-shadow: 0 10px 30px #0008;
+}
+
+.pop button,
+.pop p {
+  display: flex;
+  justify-content: space-between;
+  gap: 34px;
+  width: 100%;
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.pop button:not(:disabled):hover {
+  background: #1c1f23;
+}
+
+.pop button:disabled {
+  color: #5d6268;
+  cursor: default;
+}
+
+.pop kbd {
+  font: inherit;
+  color: #6b6f76;
+}
+
+.pop hr {
+  border: 0;
+  border-top: 1px solid #1f2327;
+  margin: 8px;
+}
