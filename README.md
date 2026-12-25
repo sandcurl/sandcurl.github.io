@@ -1,4 +1,4 @@
-<h3><img src="assets/logo.svg" alt="Sandcurl" width="32" align="absmiddle">&nbsp; Open source tools for writing code.</h3>
+<h3><img src="assets/logo.svg" alt="Sandcurl" width="32" align="absmiddle">&nbsp; Open source tools for writing code</h3>
 
 <img src="assets/hero.webp" width="100%" alt="The Sandcurl website with Polypary open on desktop, next to a phone playing the film of tie">
 
