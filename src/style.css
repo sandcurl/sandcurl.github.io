@@ -2973,6 +2973,13 @@ form button:disabled {
 }
 
 @media (max-width: 1000px) {
+  /* Dark on phones; the page's own colours can only be edited on desktop */
+  body {
+    background: #141414;
+    color: #ececec;
+    color-scheme: dark;
+  }
+
   .page {
     inset: 0;
     width: auto;
