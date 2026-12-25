@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tie — Sandcurl</title>
+  <meta name="description" content="tie is a mouse-driven code editor for your terminal.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-tool="tie">
+  <main class="page">
+    <div class="in">
+      <header class="top">
+      <div class="mark">
+        <svg viewBox="0 0 96 96" role="img" aria-label="Sandcurl">
+          <defs>
+            <linearGradient id="sand-mark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffc31f"/>
+              <stop offset="1" stop-color="#e89400"/>
+            </linearGradient>
+          </defs>
+          <path id="s" fill="url(#sand-mark)" d="M0 40C18 16 50 3 74 3C95 3 101 18 93 32C84 48 62 58 38 58C57 52 69 44 66 35C62 25 28 27 0 40z"/>
+          <use href="#s" transform="rotate(180 48 48)"/>
+        </svg>
+      </div>
+      <nav class="more" aria-label="Sandcurl">
+        <a href="https://github.com/sandcurl" target="_blank" rel="noreferrer">GitHub<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.500 8.500l7-7M3 1.500h5.500V7"/></svg></a>
+        <a href="https://discord.gg/2agv2m55T" target="_blank" rel="noreferrer">Discord<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.500 8.500l7-7M3 1.500h5.500V7"/></svg></a>
+      </nav>
+      </header>
+      <h1>Open source tools for writing code.</h1>
+      <ul class="rows">
+        <li data-id="tie"><a href="/tie/" aria-expanded="true"><span>tie is a mouse-driven code editor for your terminal.</span></a><div class="src"><a href="https://github.com/sandcurl/tie" target="_blank" rel="noreferrer">tie on GitHub<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.500 8.500l7-7M3 1.500h5.500V7"/></svg></a></div></li>
+        <li data-id="polypary"><a href="/polypary/" aria-expanded="false"><span>Polypary draws your code as a graph, in the order it runs.</span></a><div class="src"><a href="https://github.com/sandcurl/polypary" target="_blank" rel="noreferrer">Polypary on GitHub<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.500 8.500l7-7M3 1.500h5.500V7"/></svg></a></div></li>
+        <li data-id="bo"><a href="/bo/" aria-expanded="false"><span>Bo is an editor when you want one, and an agent when you don’t.</span></a><div class="src"><a href="https://github.com/sandcurl/bo" target="_blank" rel="noreferrer">Bo on GitHub<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.500 8.500l7-7M3 1.500h5.500V7"/></svg></a></div></li>
+      </ul>
+      <button id="back" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8.500a5 5 0 1 1-1.500-4L13 6M13 2.500V6H9.500"/></svg>Reset</button>
+    </div>
+  </main>
+
+  <section class="win" id="w-tie" aria-label="This page in tie"></section>
+  <section class="win" id="w-polypary" aria-label="This page in Polypary"></section>
+  <section class="win" id="w-bo" aria-label="This page in Bo"></section>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
