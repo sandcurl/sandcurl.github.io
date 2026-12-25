@@ -67,12 +67,20 @@ code {
   font: inherit;
 }
 
+/* Size of a tool window; the footer links end where it ends */
+:root {
+  --w: min(100vw - 540px, 1240px);
+  --h: min(100vh - 40px, max(480px, var(--w) / 1.6));
+  --gap: calc((100vh - var(--h)) / 2);
+}
+
 /* The live page */
 .page {
   position: fixed;
   inset: 0 auto 0 50%;
   width: 440px;
   margin-left: -220px;
+  padding: calc(var(--gap) + 15px) 0 calc(var(--gap) - 5px);
   overflow: auto;
   scrollbar-width: none;
   display: flex;
@@ -201,8 +209,9 @@ h1 {
 .more {
   display: flex;
   gap: 20px;
-  padding: 0 14px 28px;
+  padding: 0 14px;
   font-size: 15px;
+  line-height: 20px;
 }
 
 .more a,
@@ -306,9 +315,8 @@ h1 {
   top: 0;
   bottom: 0;
   margin-block: auto;
-  --w: min(100vw - 540px, 1240px);
   width: var(--w);
-  height: min(100vh - 40px, max(480px, var(--w) / 1.6));
+  height: var(--h);
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 0 0 1px #00000066, 0 22px 60px #0000003b;
