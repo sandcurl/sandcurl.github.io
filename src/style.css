@@ -3093,6 +3093,7 @@ form button:disabled {
 
   html {
     color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Safari's pretty wrapping breaks lines early */
@@ -3104,14 +3105,14 @@ form button:disabled {
     inset: 0;
     width: auto;
     margin: 0;
-    padding: 0 16px;
+    padding: 0 28px;
     font-size: 16px;
     transform: none !important;
     align-items: center;
   }
 
   .in {
-    margin: 0 0 auto;
+    margin: auto 0;
     max-width: 480px;
     padding: 24px 0;
   }
@@ -3130,7 +3131,7 @@ form button:disabled {
     gap: 24px;
     width: 100%;
     max-width: 480px;
-    padding: 0 0 12px;
+    padding: 0 0 20px;
   }
 
   .more a {
