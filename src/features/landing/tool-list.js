@@ -1,7 +1,6 @@
 import { navigation, openTool, toolChanged } from '../../shared/navigation.js';
 import { TOOL_IDS } from '../../shared/page/page.js';
 import { toolLinks } from './elements.js';
-import { LOGO_MARKUP } from './logos/logo-markup.js';
 
 let isUsingKeyboard = false;
 
@@ -10,8 +9,6 @@ const opensNewTab = (event) =>
 
 TOOL_IDS.forEach((id) => {
   const link = toolLinks[id];
-
-  link.insertAdjacentHTML('afterbegin', LOGO_MARKUP[id]);
 
   link.onclick = (event) => {
     if (opensNewTab(event)) return;

@@ -25,3 +25,9 @@
     padding: 11px 0;
   }
 }
+
+@media (min-width: 1001px) {
+  .film {
+    display: none;
+  }
+}
