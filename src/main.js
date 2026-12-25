@@ -260,7 +260,6 @@ const draw = () => {
   headline();
   FIRST.order.forEach((i) => {
     row[i].hidden = !page.order.includes(i);
-    row[i].classList.remove('off');
   });
   reorder();
   $('#back').hidden = q(page) === q(FIRST);
@@ -1183,7 +1182,6 @@ const stop = () => {
   if (playing) {
     playing = false;
     rest();
-    draw();
   }
   C.forEach((c) => c.classList.remove('run'));
 };
@@ -1238,51 +1236,21 @@ $$('.pside-btn', P).forEach((b) => {
   };
 });
 
+// Walks the cards in run order; the page itself stays as it is
 async function play() {
   pick(-1);
   stop();
   const me = ticket;
-  const ok = () => me === ticket;
-  const list = page.order.map((i) => row[i]);
   playing = true;
-  list.forEach((l) => l.classList.add('off'));
-  h1.style.minHeight = `${h1.offsetHeight}px`;
-  headline('');
-  try {
-    at(0);
-    await wait(650);
-    if (!ok()) return;
-    at(1);
-    await wait(350);
-    if (!ok()) return;
-    if (page.title.length > LONG) {
-      at(2);
-      await wait(650);
-      if (!ok()) return;
-      at(1);
-    }
-    for (let i = calm ? page.title.length : 1; i <= page.title.length; i++) {
-      headline(page.title.slice(0, i));
-      await wait(Math.min(26, 900 / page.title.length));
-      if (!ok()) return;
-    }
-    for (const l of list) {
-      at(0);
-      await wait(220);
-      if (!ok()) return;
-      at(3);
-      l.classList.remove('off');
-      await wait(430);
-      if (!ok()) return;
-    }
-  } finally {
-    h1.style.minHeight = '';
-    if (ok()) {
-      playing = false;
-      C.forEach((c) => c.classList.remove('run'));
-      rest();
-    }
+  const order = [0, 1, ...(page.title.length > LONG ? [2, 1] : []), ...page.order.flatMap(() => [0, 3])];
+  for (const i of order) {
+    at(i);
+    await wait(i ? 430 : 260);
+    if (me !== ticket) return;
   }
+  playing = false;
+  C.forEach((c) => c.classList.remove('run'));
+  rest();
 }
 
 const fit = () => {
