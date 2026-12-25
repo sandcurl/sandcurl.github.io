@@ -193,10 +193,6 @@ h1 {
   text-wrap: pretty;
 }
 
-.on .rows li.off {
-  opacity: 0 !important;
-}
-
 .lit {
   outline: 1px dotted color-mix(in srgb, currentColor 45%, transparent);
   outline-offset: 9px;
@@ -2981,21 +2977,32 @@ form button:disabled {
     inset: 0;
     width: auto;
     margin: 0;
-    padding: 0 24px;
+    padding: 0 16px;
+    font-size: 16px;
     transform: none !important;
     align-items: center;
   }
 
   .in {
     margin: 0 0 auto;
-    max-width: 440px;
+    max-width: 480px;
     padding: 24px 0;
+  }
+
+  .head,
+  .rows a[aria-expanded] {
+    column-gap: 14px;
+  }
+
+  /* Keeps the title on one line on most phones */
+  .head {
+    font-size: calc(var(--size, 22) * .84px);
   }
 
   .more {
     gap: 24px;
     width: 100%;
-    max-width: 440px;
+    max-width: 480px;
     padding: 0 0 12px;
   }
 
