@@ -1,19 +1,17 @@
-<h3><img src="assets/logo.svg" alt="Sandcurl" width="32" align="absmiddle">&nbsp; Open source tools for writing code</h3>
-
 <img src="assets/hero.webp" width="100%" alt="The Sandcurl website with Polypary open on desktop, next to a phone playing the film of tie">
 
 <table>
 <tr>
-<td align="center" width="200" height="68"><a href="https://github.com/sandcurl/tie"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sandcurl/tie/main/docs/logo-dark.gif"><img src="https://raw.githubusercontent.com/sandcurl/tie/main/docs/logo-light.gif" alt="tie" width="106"></picture></a></td>
-<td width="600"><a href="https://github.com/sandcurl/tie">tie</a> is a mouse-driven code editor for your terminal.</td>
+<td align="center" width="72"><a href="https://github.com/sandcurl/tie"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tie-dark.svg"><img src="assets/tie-light.svg" alt="tie" width="44"></picture></a></td>
+<td width="728"><a href="https://github.com/sandcurl/tie">tie</a> is a mouse-driven code editor for your terminal.</td>
 </tr>
 <tr>
-<td align="center" width="200" height="68"><a href="https://github.com/sandcurl/polypary"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sandcurl/polypary/main/media/logo-dark.webp"><img src="https://raw.githubusercontent.com/sandcurl/polypary/main/media/logo-light.webp" alt="Polypary" width="167"></picture></a></td>
-<td width="600"><a href="https://github.com/sandcurl/polypary">Polypary</a> draws your code as a graph, in the order it runs.</td>
+<td align="center" width="72"><a href="https://github.com/sandcurl/polypary"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/polypary-dark.svg"><img src="assets/polypary-light.svg" alt="Polypary" width="44"></picture></a></td>
+<td width="728"><a href="https://github.com/sandcurl/polypary">Polypary</a> draws your code as a graph, in the order it runs.</td>
 </tr>
 <tr>
-<td align="center" width="200" height="68"><a href="https://github.com/sandcurl/bo"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sandcurl/bo/main/media/logo-dark.webp"><img src="https://raw.githubusercontent.com/sandcurl/bo/main/media/logo-light.webp" alt="Bo" width="67"></picture></a></td>
-<td width="600"><a href="https://github.com/sandcurl/bo">Bo</a> is an editor when you want one, and an agent when you don’t.</td>
+<td align="center" width="72"><a href="https://github.com/sandcurl/bo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bo-dark.svg"><img src="assets/bo-light.svg" alt="Bo" width="44"></picture></a></td>
+<td width="728"><a href="https://github.com/sandcurl/bo">Bo</a> is an editor when you want one, and an agent when you don’t.</td>
 </tr>
 </table>
 
