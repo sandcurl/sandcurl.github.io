@@ -76,6 +76,7 @@ code {
   overflow: auto;
   scrollbar-width: none;
   display: flex;
+  flex-direction: column;
   transition: transform .5s var(--move);
 }
 
@@ -84,6 +85,7 @@ code {
 }
 
 .in {
+  margin: auto 0;
   width: 100%;
   padding: 32px 14px;
 }
@@ -92,6 +94,7 @@ code {
   display: block;
   width: 30px;
   height: 30px;
+  margin-bottom: 24px;
 }
 
 .mark svg {
@@ -191,16 +194,10 @@ h1 {
   outline-offset: 9px;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
 .more {
   display: flex;
   gap: 20px;
+  padding: 0 14px 28px;
   font-size: 15px;
 }
 
@@ -231,23 +228,15 @@ h1 {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 0;
-  margin: 8px 0 0 50px;
-  font-size: 15px;
-  opacity: .55;
-  transition: opacity .2s;
+  margin-left: auto;
 }
 
 #back svg {
   width: 14px;
   height: 14px;
   fill: none;
-  stroke: currentColor;
+  stroke: #e89400;
   stroke-width: 1.4;
-}
-
-#back:hover {
-  opacity: 1;
 }
 
 [aria-expanded="true"] .caret {
@@ -2981,21 +2970,24 @@ form button:disabled {
     margin: 0;
     padding: 0 24px;
     transform: none !important;
-    justify-content: center;
+    align-items: center;
   }
 
   .in {
+    margin: 0 0 auto;
     max-width: 440px;
     padding: 24px 0;
   }
 
   .more {
-    gap: 0;
-    margin-right: -12px;
+    gap: 24px;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 0 12px;
   }
 
   .more a {
-    padding: 12px;
+    padding: 12px 0;
   }
 
   .film + .src {
