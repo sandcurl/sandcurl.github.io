@@ -75,7 +75,7 @@ const SAY = {
 };
 
 const FIRST = {
-  title: 'Open source tools for writing code',
+  title: 'Open source developer tools',
   size: 22,
   background: '#ffffff',
   text: '#111111',
@@ -288,7 +288,7 @@ const draw = () => {
   });
   reorder();
   $('#back').hidden = q(page) === q(FIRST);
-  if (polyFile === 'src/page.ts') renderPolyPage();
+  if (polyFile === PAGE) renderPolyPage();
 };
 
 $('#back').onclick = () => {
@@ -343,14 +343,16 @@ Change a line there and the page changes with it.
 \`src/draw.ts\` is the code that draws it.
 `;
 
-const PAGE = 'src/page.ts';
+let PAGE = 'src/page.ts';
+let GRAPH = 'src/draw.ts';
 const ORIG = {
   [PAGE]: source(),
-  'src/draw.ts': DRAW,
+  [GRAPH]: DRAW,
   'README.md': README,
   '.gitignore': 'dist\n',
   'dist/page.js': 'document.title = "Sandcurl";\n',
 };
+let own = Object.keys(ORIG);
 let files = { ...ORIG };
 let head = { ...ORIG };
 let folders = new Set();
@@ -616,13 +618,34 @@ const fileOps = (host, open) => ({
   },
 });
 // The page itself is made of these, so they can't be renamed or deleted
-const keep = (p) => Object.keys(ORIG).some((f) => f === p || f.startsWith(`${p}/`));
+const keep = (p) => own.some((f) => f === p || f.startsWith(`${p}/`));
 const moved = (from, to) => {
   const swap = (list) => list.map((f) => (f === from ? to : f)).filter(Boolean);
   tabs = swap(tabs);
   boTabs = swap(boTabs);
   if (T.file === from) to ? T.open(to) : shutTab(from);
   if (E.file === from) to ? E.open(to) : shutBoTab(from);
+};
+
+// Move a file or folder. Every list that holds a path follows it, in all worktrees.
+const move = (from, into) => {
+  const to = into ? `${into}/${base(from)}` : base(from);
+  if (Object.keys(files).some((f) => f === to || f.startsWith(`${to}/`)) || folders.has(to)) return note(`${base(from)} already exists there`);
+  const at = (f) => (f === from || f === `${from}.diff` || f.startsWith(`${from}/`) ? to + f.slice(from.length) : f);
+  const list = (l) => l.map(at);
+  const keys = (o) => Object.fromEntries(Object.entries(o).map(([f, v]) => [at(f), v]));
+  const set = (l) => new Set(list([...l]));
+  const left = from.split('/').slice(0, -1).join('/');
+  if (left) folders.add(left);
+  Object.values(trees).filter(Boolean).forEach((t) => Object.assign(t, { files: keys(t.files), head: keys(t.head), folders: set(t.folders) }));
+  [files, head, saved] = [files, head, saved].map(keys);
+  [folders, tieShut, boShut] = [folders, tieShut, boShut].map(set);
+  [own, tabs, boTabs, fileHist, POLY, polyTabs] = [own, tabs, boTabs, fileHist, POLY, polyTabs].map(list);
+  [PAGE, GRAPH, T.file, E.file, polyFile] = list([PAGE, GRAPH, T.file, E.file, polyFile]);
+  tieShut.delete(into);
+  editors.forEach((e) => e.load());
+  paintPolyBar();
+  sync();
 };
 
 // ---- tie
@@ -642,7 +665,7 @@ tieMain.insertBefore(T.box, mdView);
 let tabs = [PAGE];
 let saved = { ...files };
 let mdPreview = true;
-const tieShut = new Set();
+let tieShut = new Set();
 
 const show = (f) => {
   if (!tabs.includes(f)) tabs.push(f);
@@ -985,6 +1008,85 @@ map.onpointerdown = (e) => {
 T.box.addEventListener('scroll', drawMap);
 new ResizeObserver(drawMap).observe(T.box);
 
+// Drag a tab along the strip, or a file or folder into another folder
+const drag = (e, moves, ends) => {
+  const from = [e.clientX, e.clientY];
+  let on = false;
+  const stop = (m) => {
+    ['pointermove', 'pointerup', 'pointercancel', 'keydown'].forEach((n) => removeEventListener(n, step, true));
+    if (!on) return;
+    W.classList.remove('dragging');
+    const mute = (c) => c.stopPropagation();
+    addEventListener('click', mute, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', mute, true));
+    ends?.(m.type === 'pointerup');
+  };
+  const step = (m) => {
+    if (m.type === 'keydown') {
+      if (m.key !== 'Escape') return;
+      m.stopPropagation();
+    }
+    if (m.type !== 'pointermove') return stop(m);
+    on ||= Math.hypot(m.clientX - from[0], m.clientY - from[1]) > 4;
+    if (!on) return;
+    W.classList.add('dragging');
+    moves(m, document.elementFromPoint(m.clientX, m.clientY));
+  };
+  ['pointermove', 'pointerup', 'pointercancel', 'keydown'].forEach((n) => addEventListener(n, step, true));
+};
+
+$('.ttabs', W).addEventListener('pointerdown', (e) => {
+  const strip = e.currentTarget;
+  const s = e.target.closest('.ttabs > span');
+  if (e.button || !s || e.target.closest('.x')) return;
+  e.preventDefault();
+  const f = tabs[[...strip.children].indexOf(s)];
+  show(f);
+  drag(e, (m, over) => {
+    const to = [...strip.children].indexOf(over?.closest('.ttabs > span'));
+    const at = tabs.indexOf(f);
+    if (to < 0 || to === at) return;
+    const b = strip.children[to].getBoundingClientRect();
+    const mid = b.x + b.width / 2;
+    if (to > at ? m.clientX < mid : m.clientX > mid) return;
+    tabs.splice(to, 0, ...tabs.splice(at, 1));
+    sync();
+  });
+});
+
+tieTree.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('button');
+  if (e.button || !b) return;
+  const pathOf = (r) => r.dataset.f || r.dataset.d;
+  const under = (p, dir) => !dir || p === dir || p.startsWith(`${dir}/`);
+  const p = pathOf(b);
+  const parent = (f) => f.split('/').slice(0, -1).join('/');
+  const ghost = b.cloneNode(true);
+  ghost.classList.add('ghost');
+  let into = null;
+  drag(
+    e,
+    (m, over) => {
+      const r = over?.closest('.tree button');
+      into = r ? r.dataset.d || parent(r.dataset.f) : over?.closest('.side') && !over.closest('.menus') ? '' : null;
+      if (into === parent(p) || (into && under(into, p))) into = null;
+      $$('button', tieTree).forEach((x) => {
+        x.classList.toggle('gone', under(pathOf(x), p));
+        x.classList.toggle('band', into !== null && under(pathOf(x), into));
+      });
+      const w = W.getBoundingClientRect();
+      const t = tieTree.getBoundingClientRect();
+      if (!ghost.isConnected) W.append(ghost);
+      ghost.style.cssText += `;left:${t.x - w.x}px;width:${t.width}px;top:${m.clientY - w.y + 12}px`;
+    },
+    (ok) => {
+      ghost.remove();
+      if (ok && into !== null) move(p, into);
+      else sync();
+    },
+  );
+});
+
 const tieOps = fileOps(tieTree, show);
 const tieFileMenu = (e, p, isDir, by) => {
   const w = W.getBoundingClientRect();
@@ -1243,14 +1345,14 @@ const wires = $$('.graph-draw > svg path', P);
 const graphDraw = $('.graph-draw', P);
 const graphPage = $('.graph-page', P);
 const pside = $('.pside', P);
-let polyFile = 'src/draw.ts';
+let polyFile = GRAPH;
 
 function renderPolyPage() {
   graphPage.innerHTML = `<div class="card sel" style="left:90px;top:90px;width:520px"><header><i>1</i>on load<button class="edit-at" data-line="3" title="Open in your editor">line 3</button></header><pre>${files[PAGE].split('\n').slice(2).filter(Boolean).map((l, i) => `<span class="r" data-n="${3 + i}"><code>${tint(l)}</code></span>`).join('')}</pre></div>`;
 }
 
-const POLY = ['src/draw.ts', PAGE];
-let polyTabs = ['src/draw.ts'];
+let POLY = [GRAPH, PAGE];
+let polyTabs = [GRAPH];
 
 function paintPolyBar() {
   $('.pfiles', P).innerHTML = POLY.map((f) => `<button class="pfile" data-pf="${f}" aria-current="${f === polyFile}">${I.ts}${base(f)}</button>`).join('');
@@ -1273,7 +1375,7 @@ function switchPolyFile(f) {
   stop();
   pick(-1);
   paintPolyBar();
-  const isDraw = f === 'src/draw.ts';
+  const isDraw = f === GRAPH;
   graphDraw.hidden = !isDraw;
   graphPage.hidden = f !== PAGE;
   $('.pempty', P).hidden = !!f;
@@ -1299,7 +1401,7 @@ const shutOpenList = () => {
 };
 $('.popen', P).onclick = () => {
   if (openList) return shutOpenList();
-  openList = el('div', 'bmenu pmenu', `<p>sandcurl/src</p>${POLY.map((f) => `<button data-pf="${f}">${I.ts}${base(f)}</button>`).join('')}`);
+  openList = el('div', 'bmenu pmenu', `<p>sandcurl</p>${POLY.map((f) => `<button data-pf="${f}">${I.ts}${base(f)}</button>`).join('')}`);
   $$('button', openList).forEach((b) => {
     b.onclick = () => {
       shutOpenList();
@@ -1453,7 +1555,7 @@ let showFiles = false;
 let boTabs = [PAGE];
 let fileHist = [PAGE];
 let histPos = 0;
-const boShut = new Set();
+let boShut = new Set();
 
 $('.edit', B).insertBefore(E.box, $('.review', B));
 findInput.oninput = () => sync();
@@ -2543,7 +2645,7 @@ function sync() {
 
 // ---- Window transitions, history routing, and shortcuts
 const TITLES = {
-  '': 'Sandcurl: open source tools for writing code',
+  '': 'Sandcurl: open source developer tools',
   tie: 'tie — Sandcurl',
   polypary: 'Polypary — Sandcurl',
   bo: 'Bo — Sandcurl',
@@ -2596,7 +2698,7 @@ function go(id, { push = true } = {}) {
   }
   if (id === 'polypary') {
     fit();
-    setTimeout(() => tool === 'polypary' && polyFile === 'src/draw.ts' && play(), calm ? 0 : 480);
+    setTimeout(() => tool === 'polypary' && polyFile === GRAPH && play(), calm ? 0 : 480);
   }
   if (id === 'bo' && !touch) inp.focus({ preventScroll: true });
 }

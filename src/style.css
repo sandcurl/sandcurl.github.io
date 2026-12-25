@@ -303,16 +303,18 @@ h1 {
   position: fixed;
   z-index: 4;
   left: 20px;
-  top: 20px;
-  bottom: 20px;
-  width: calc(100vw - 540px);
-  max-width: 1240px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+  --w: min(100vw - 540px, 1240px);
+  width: var(--w);
+  height: min(100vh - 40px, max(480px, var(--w) / 1.6));
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 0 0 1px #00000066, 0 22px 60px #0000003b;
   transform: translateX(calc(-100% - 60px));
   visibility: hidden;
-  transition: transform .5s var(--move), visibility 0s .5s, width .3s var(--move);
+  transition: transform .5s var(--move), visibility 0s .5s, width .3s var(--move), height .3s var(--move);
   display: flex;
   flex-direction: column;
   letter-spacing: 0;
@@ -321,12 +323,12 @@ h1 {
 .win.show {
   transform: none;
   visibility: visible;
-  transition: transform .5s var(--move), width .3s var(--move);
+  transition: transform .5s var(--move), width .3s var(--move), height .3s var(--move);
 }
 
 .win.wide {
   width: calc(100vw - 40px);
-  max-width: none;
+  height: calc(100vh - 40px);
   z-index: 6;
 }
 
@@ -562,6 +564,36 @@ h1 {
 
 .tree button:hover {
   background: #151c2b;
+}
+
+.dragging,
+.dragging * {
+  cursor: grabbing !important;
+}
+
+.dragging .tree button {
+  background: none;
+}
+
+.tree .gone {
+  display: none;
+}
+
+.dragging .tree .band {
+  background: #151c2b;
+  color: #fff;
+}
+
+.ghost {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 1px 8px 1px 10px;
+  border-radius: 2px;
+  background: #202327;
+  pointer-events: none;
 }
 
 .root.at,
