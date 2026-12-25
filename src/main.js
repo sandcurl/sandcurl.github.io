@@ -2659,6 +2659,11 @@ const routeTool = () => {
   return document.body.dataset.tool || '';
 };
 
+// Closing with the keyboard returns focus to the row; after a tap or click that would only draw a focus ring
+let byKeys = false;
+addEventListener('keydown', () => (byKeys = true), true);
+addEventListener('pointerdown', () => (byKeys = false), true);
+
 function go(id, { push = true } = {}) {
   stop();
   pick(-1);
@@ -2683,7 +2688,7 @@ function go(id, { push = true } = {}) {
   if (id !== 'bo') eye.still();
   else if (!busyLogo.bo) eye.set(active.mood);
   if (id && id !== was) wake(id);
-  if (!id && was) $('a', row[was]).focus({ preventScroll: true });
+  if (!id && was && byKeys) $('a', row[was]).focus({ preventScroll: true });
   film(phone.matches ? id : '');
   if (phone.matches) return;
 
