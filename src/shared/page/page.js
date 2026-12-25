@@ -9,7 +9,7 @@ export const TOOL_NAMES = {
 export const TOOL_IDS = Object.keys(TOOL_NAMES);
 
 export const INITIAL_PAGE = {
-  title: 'Open source developer tools',
+  title: 'A small developer tools studio',
   size: 22,
   background: '#ffffff',
   text: '#111111',

@@ -5,7 +5,7 @@ import { TOOL_IDS } from './page/page.js';
 import { createSignal } from './signal.js';
 
 const TITLES = {
-  '': 'Sandcurl: open source developer tools',
+  '': 'Sandcurl: a small developer tools studio',
   tie: 'tie — Sandcurl',
   polypary: 'Polypary — Sandcurl',
   bo: 'Bo — Sandcurl',
