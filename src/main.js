@@ -75,8 +75,8 @@ const SAY = {
 };
 
 const FIRST = {
-  title: 'Open source tools for writing code.',
-  size: 34,
+  title: 'Open source tools for writing code',
+  size: 22,
   background: '#ffffff',
   text: '#111111',
   order: ['tie', 'polypary', 'bo'],
@@ -120,6 +120,7 @@ for (const id of FIRST.order) {
   const a = $('a', li);
   a.insertAdjacentHTML('afterbegin', LOGO[id]);
   row[id] = li;
+  a.onpointerenter = (e) => e.pointerType === 'mouse' && !playing && wake(id);
   a.onclick = (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -194,6 +195,8 @@ const hello = () =>
     eye.set('hello');
     await wait(HELLO * 1000);
     if (eye.mood === 'hello') eye.set('rest');
+    await wait(350);
+    if (tool !== 'bo') eye.still();
   });
 
 const wake = (id) => ({ tie: typeTie, polypary: runPoly, bo: hello })[id]();
@@ -215,7 +218,7 @@ addEventListener('pointermove', (e) =>
       faces.splice(i, 1);
       continue;
     }
-    if (f === eye && tool !== 'bo') continue;
+    if (f === eye && tool !== 'bo' && !busyLogo.bo) continue;
     if (f.to) [0, 1].forEach((k) => {
       f.look[k] += (f.to[k] - f.look[k]) * 0.14;
     });
@@ -1772,6 +1775,7 @@ function agentsDialog(now = kit[0]) {
     });
   };
 
+  const taken = (v) => kit.some((k) => k.name === v);
   const edit = () => {
     const i = draft || now;
     const F = $('.kform', p);
@@ -1780,7 +1784,7 @@ function agentsDialog(now = kit[0]) {
       $('[data-shut]', F).onclick = closeBoOverlays;
       return;
     }
-    F.innerHTML = `<header>${i.kind === 'agent' ? I.cube : I.spark}<b>${esc(i.name) || `New ${i.kind}`}</b><i class="saved"></i>${draft ? `<button class="rbtn drop">Discard</button><button class="rbtn hi make">Create ${i.kind}</button>` : `<button class="toggle" role="switch" aria-checked="${i.on}" aria-label="Use ${esc(i.name)}"></button><button class="ib del" aria-label="Delete ${esc(i.name)}" title="Delete">${I.trash}</button>`}${SHUT}</header><div><b>General</b><small>What it is called and when it gets picked</small><div class="two"><label>Name<input class="field" name="name" value="${esc(i.name)}"><small>You call it with /${esc(i.name) || 'name'}</small></label><label>When to use<input class="field" name="when" value="${esc(i.when)}"><small>Requests are matched against this line</small></label></div></div><div><b>Instructions</b><small>What the ${i.kind} should do. Sent at the start of every run</small><textarea class="field" name="text" aria-label="Instructions" rows="7">${esc(i.text)}</textarea></div>`;
+    F.innerHTML = `<header>${i.kind === 'agent' ? I.cube : I.spark}<b>${esc(i.name) || `New ${i.kind}`}</b><i class="saved"></i>${draft ? `<button class="rbtn drop">Discard</button><button class="rbtn hi make" disabled>Create ${i.kind}</button>` : `<button class="toggle" role="switch" aria-checked="${i.on}" aria-label="Use ${esc(i.name)}"></button><button class="ib del" aria-label="Delete ${esc(i.name)}" title="Delete">${I.trash}</button>`}${SHUT}</header><div><b>General</b><small>What it is called and when it gets picked</small><div class="two"><label>Name<input class="field" name="name" value="${esc(i.name)}"><small>You call it with /${esc(i.name) || 'name'}</small></label><label>When to use<input class="field" name="when" value="${esc(i.when)}"><small>Requests are matched against this line</small></label></div></div><div><b>Instructions</b><small>What the ${i.kind} should do. Sent at the start of every run</small><textarea class="field" name="text" aria-label="Instructions" rows="7">${esc(i.text)}</textarea></div>`;
     $('[data-shut]', F).onclick = closeBoOverlays;
     $$('.field', F).forEach((f) => {
       f.oninput = () => {
@@ -1789,7 +1793,8 @@ function agentsDialog(now = kit[0]) {
         i[f.name] = v;
         if (f.name === 'name') {
           $('header b', F).textContent = v || `New ${i.kind}`;
-          $('small', f.parentNode).textContent = `You call it with /${v || 'name'}`;
+          $('small', f.parentNode).textContent = draft && taken(v) ? `/${v} already exists` : `You call it with /${v || 'name'}`;
+          if (draft) $('.make', F).disabled = !v || taken(v);
         }
         if (draft) return;
         $('.saved', F).innerHTML = `${I.check}Saved`;
@@ -1804,7 +1809,6 @@ function agentsDialog(now = kit[0]) {
         edit();
       };
       $('.make', F).onclick = () => {
-        if (!draft.name || kit.some((k) => k.name === draft.name)) return $('[name=name]', F).focus();
         kit.push(draft);
         now = draft;
         draft = null;
@@ -1893,15 +1897,16 @@ let sessions = [session()];
 let active = sessions[0];
 
 const chatTabs = $('.chat .btabs', B);
+const fresh = () => sessions.length === 1 && !!$('.hello', active.log);
 const renderChat = () => {
-  chatTabs.innerHTML = `<div class="tabrow">${sessions.map((s) => `<span class="${s === active ? 'sel' : ''}"><button title="Double-click to rename"><svg class="face" aria-hidden="true"></svg><b>${esc(s.title)}</b></button><button class="x" aria-label="Close ${esc(s.title)}">${I.x}</button></span>`).join('')}</div><div class="r"><button class="new" aria-label="New session" title="New session">${I.plus}</button><s></s><button class="btune" aria-label="Session options" title="Session options">${I.tune}</button><button class="bmore" aria-label="More" title="More">${I.dots}</button></div>`;
+  chatTabs.innerHTML = `<div class="tabrow">${sessions.map((s) => `<span class="${s === active ? 'sel' : ''}"><button title="Double-click to rename"><svg class="face" aria-hidden="true"></svg><b>${esc(s.title)}</b></button>${fresh() ? '' : `<button class="x" aria-label="Close ${esc(s.title)}">${I.x}</button>`}</span>`).join('')}</div><div class="r"><button class="new" aria-label="New session" title="New session">${I.plus}</button><s></s><button class="btune" aria-label="Session options" title="Session options">${I.tune}</button><button class="bmore" aria-label="More" title="More">${I.dots}</button></div>`;
   $$('.tabrow > span', chatTabs).forEach((t, i) => {
     const s = sessions[i];
     const [open, x] = $$('button', t);
     s.tab = face($('svg', t), s.mood);
     open.onclick = () => s !== active && toSession(s);
     open.ondblclick = () => rename(s);
-    x.onclick = () => shutSession(s);
+    if (x) x.onclick = () => shutSession(s);
   });
   $('.tabrow .sel', chatTabs)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   $('.new', chatTabs).onclick = newSession;
@@ -1910,7 +1915,7 @@ const renderChat = () => {
     bmenu(e.currentTarget, [
       { t: 'Rename', icon: I.pencil, run: () => rename(active) },
       { t: 'Export transcript', icon: I.up, run: () => exportChat(active) },
-      { t: 'Archive', icon: I.cube, run: () => shutSession(active) },
+      ...(fresh() ? [] : [{ t: 'Archive', icon: I.cube, run: () => shutSession(active) }]),
     ]);
   const was = $('.chat > .log', B);
   if (was !== active.log) {
@@ -2441,7 +2446,7 @@ function go(id, { push = true } = {}) {
     history[push ? 'pushState' : 'replaceState'](null, '', targetPath);
   }
   if (id !== 'bo') eye.still();
-  else eye.set(active.mood);
+  else if (!busyLogo.bo) eye.set(active.mood);
   if (id && id !== was) wake(id);
   if (!id && was) $('a', row[was]).focus({ preventScroll: true });
   film(phone.matches ? id : '');

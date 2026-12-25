@@ -90,11 +90,20 @@ code {
   padding: 32px 14px;
 }
 
+/* Same columns as the list; the logo is centred on the title's first line */
+.head {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 20px;
+  font-size: calc(var(--size, 22) * 1px);
+}
+
 .mark {
-  display: block;
-  width: 30px;
-  height: 30px;
-  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: 28px;
+  height: 1.1em;
 }
 
 .mark svg {
@@ -104,10 +113,11 @@ code {
 }
 
 h1 {
+  min-width: 0;
   font-weight: 500;
   letter-spacing: -.028em;
   line-height: 1.1;
-  font-size: calc(var(--size, 34) * 1px);
+  font-size: inherit;
   text-wrap: balance;
   overflow-wrap: anywhere;
   border-radius: 2px;
@@ -1784,6 +1794,11 @@ form button:hover {
 
 .rbtn:hover {
   background: #3a3a3a;
+}
+
+.rbtn:disabled {
+  opacity: .45;
+  pointer-events: none;
 }
 
 .rbtn.hi {
