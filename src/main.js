@@ -128,6 +128,31 @@ for (const id of FIRST.order) {
   };
 }
 
+// Tab strips scroll sideways. An edge fades only while more tabs are hidden behind it.
+const FADE = 32;
+const strip = (e) => {
+  const paint = () => {
+    e.style.setProperty('--l', `${e.scrollLeft > 1 ? FADE : 0}px`);
+    e.style.setProperty('--r', `${e.scrollWidth - e.clientWidth - e.scrollLeft > 1 ? FADE : 0}px`);
+  };
+  const show = () => {
+    const s = $('.sel', e);
+    if (s) {
+      const x = s.offsetLeft - e.offsetLeft;
+      const pad = Math.max(0, Math.min(FADE, (e.clientWidth - s.offsetWidth) / 2));
+      e.scrollLeft = Math.min(Math.max(e.scrollLeft, x + s.offsetWidth + pad - e.clientWidth), x - pad);
+    }
+    paint();
+  };
+  e.onscroll = paint;
+  e.onwheel = (w) => {
+    e.scrollLeft += w.deltaY;
+  };
+  if (!e.watched) new ResizeObserver(show).observe(e);
+  e.watched = true;
+  show();
+};
+
 // ---- Animated logos reflecting what each tool does
 const tieL = $$('.l', row.tie);
 const caret = $('.caret', row.tie);
@@ -827,6 +852,139 @@ $$('.menus button', W).forEach((b, i) => {
   b.onpointerenter = () => popBy && i < 4 && popBy !== b && openMenu(b);
 });
 
+// Breadcrumbs: a folder shows itself in the tree, a › lists what is inside the folder before it
+const inFolder = (dir) => {
+  const pre = dir && `${dir}/`;
+  const inside = [...listed(show2.hidden, show2.ignored), ...[...folders].map((d) => `${d}/`)].filter((p) => p.startsWith(pre)).map((p) => p.slice(pre.length));
+  return {
+    dirs: [...new Set(inside.filter((p) => p.includes('/')).map((p) => p.split('/')[0]))].sort().map((d) => pre + d),
+    own: inside.filter((p) => p && !p.includes('/')).sort().map((f) => pre + f),
+  };
+};
+
+const browse = (dir, by) => {
+  const { dirs, own } = inFolder(dir);
+  const up = dir.split('/').slice(0, -1).join('/');
+  const w = W.getBoundingClientRect();
+  const r = by.getBoundingClientRect();
+  const top = r.bottom - w.y + 1;
+  tieMenu(
+    [
+      ...(dir ? [[`${I.back}Back to ${esc(base(up) || 'sandcurl')}`, '', () => browse(up, by)], null] : []),
+      ...dirs.map((d) => [`${I.open}${esc(base(d))}`, '', () => browse(d, by)]),
+      ...own.map((f) => [`${fi(f)}${esc(base(f))}`, '', () => show(f)]),
+    ],
+    r.x - w.x,
+    top,
+  );
+  pop.classList.add('browse');
+  pop.style.top = `${top}px`;
+  pop.style.maxHeight = `${W.clientHeight - top - 8}px`;
+  if (own.includes(T.file)) $$('button', pop)[(dir ? 1 : 0) + dirs.length + own.indexOf(T.file)].classList.add('sel');
+  popBy = by;
+  by.setAttribute('aria-expanded', 'true');
+};
+
+const reveal = (dir) => {
+  dir.split('/').forEach((_, i, a) => tieShut.delete(a.slice(0, i + 1).join('/')));
+  closePop();
+  sync();
+  const b = $$('[data-d]', tieTree).find((d) => d.dataset.d === dir) || $('.root', W);
+  b.classList.add('at');
+  b.scrollIntoView({ block: 'nearest' });
+};
+
+const crumbs = () => {
+  const dirs = T.file.split('/').slice(0, -1);
+  const paths = ['', ...dirs.map((_, i) => dirs.slice(0, i + 1).join('/'))];
+  const name = (d) => esc(base(d) || 'sandcurl');
+  $('.root', W).classList.remove('at');
+  $('.crumb', W).innerHTML =
+    T.file &&
+    `${paths.map((d) => `<button data-to="${esc(d)}" title="Show in explorer">${name(d)}</button><button class="sep" data-to="${esc(d)}" aria-haspopup="menu" aria-expanded="false" aria-label="List ${name(d)}">›</button>`).join('')}<b>${esc(base(T.file))}</b>`;
+  $$('.crumb button', W).forEach((b) => {
+    const d = b.dataset.to;
+    b.onclick = () => (!b.matches('.sep') ? reveal(d) : popBy === b ? closePop() : browse(d, b));
+  });
+};
+
+// Minimap, only in the expanded window: four lines a row, one pixel a letter, the lines on screen marked
+const MAP = { width: 96, line: 5.5, row: 22 };
+const map = el('canvas', 'tmap');
+map.setAttribute('aria-hidden', 'true');
+T.box.append(map);
+
+const mapView = () => {
+  const n = T.ta.value.split('\n').length;
+  const rows = Math.floor(T.box.clientHeight / MAP.row);
+  const first = Math.min(n - 1, Math.floor(T.box.scrollTop / MAP.row));
+  const shown = Math.min(n - first, rows);
+  const fits = rows * 4;
+  const top = n <= fits ? 0 : Math.min(n - fits, Math.floor((first * (n - fits)) / Math.max(1, n - shown)));
+  return { n, first, shown, fits, top };
+};
+
+const drawMap = () => {
+  if (!W.classList.contains('wide') || T.box.hidden) return;
+  const { n, first, shown, fits, top } = mapView();
+  const count = Math.min(fits, n - top);
+  const dpr = devicePixelRatio;
+  map.width = MAP.width * dpr;
+  map.height = count * MAP.line * dpr;
+  map.style.height = `${count * MAP.line}px`;
+  const c = map.getContext('2d');
+  c.scale(dpr, dpr);
+  c.fillStyle = '#264f78';
+  c.fillRect(0, (first - top) * MAP.line, MAP.width, shown * MAP.line);
+  const inks = {};
+  $$('.ln:not(.no)', T.box)
+    .slice(top, top + count)
+    .forEach((ln, i) => {
+      const y = i * MAP.line;
+      const on = i + top >= first && i + top < first + shown;
+      const mod = ln.classList.contains('mod');
+      if (mod) {
+        c.fillStyle = '#e2c08d';
+        c.fillRect(0, y, on ? MAP.width : 2, MAP.line);
+      }
+      let x = 3;
+      $('.t', ln).childNodes.forEach((t) => {
+        const by = t.nodeType === Node.TEXT_NODE ? t.parentNode : t;
+        c.fillStyle = mod && on ? '#634620' : (inks[by.className] ??= getComputedStyle(by).color);
+        c.globalAlpha = mod && on ? 1 : 0.75;
+        for (const ch of t.textContent) {
+          if (ch.trim()) c.fillRect(x, y + 1, 1, 2.75);
+          x += 1;
+        }
+      });
+      c.globalAlpha = 1;
+    });
+};
+
+map.onpointerdown = (e) => {
+  e.preventDefault();
+  map.setPointerCapture(e.pointerId);
+  const at = (m) => m.clientY - map.getBoundingClientRect().top;
+  const slider = () => {
+    const { first, top, shown } = mapView();
+    return [(first - top) * MAP.line, shown * MAP.line];
+  };
+  const to = (y) => {
+    const { n, shown, fits } = mapView();
+    const travel = (Math.min(n, fits) - shown) * MAP.line;
+    if (travel > 0) T.box.scrollTop = Math.min(1, Math.max(0, y / travel)) * (n - shown) * MAP.row;
+  };
+  const [y, h] = slider();
+  if (at(e) < y || at(e) > y + h) to(at(e) - h / 2);
+  const grab = at(e) - slider()[0];
+  map.onpointermove = (m) => to(at(m) - grab);
+  map.onpointerup = map.onpointercancel = () => {
+    map.onpointermove = null;
+  };
+};
+T.box.addEventListener('scroll', drawMap);
+new ResizeObserver(drawMap).observe(T.box);
+
 const tieOps = fileOps(tieTree, show);
 const tieFileMenu = (e, p, isDir, by) => {
   const w = W.getBoundingClientRect();
@@ -1002,7 +1160,7 @@ function tieSettings(at = 'Appearance') {
 }
 
 W.addEventListener('pointerdown', (e) => {
-  if (pop && !e.target.closest('.pop,.menus')) closePop();
+  if (pop && !e.target.closest('.pop,.menus,.crumb')) closePop();
   hideDoc();
 });
 
@@ -1867,6 +2025,7 @@ let active = sessions[0];
 const chatTabs = $('.chat .btabs', B);
 const fresh = () => sessions.length === 1 && !!$('.hello', active.log);
 const renderChat = () => {
+  const at = $('.tabrow', chatTabs)?.scrollLeft || 0;
   chatTabs.innerHTML = `<div class="tabrow">${sessions.map((s) => `<span class="${s === active ? 'sel' : ''}"><button title="Double-click to rename"><svg class="face" aria-hidden="true"></svg><b>${esc(s.title)}</b></button>${fresh() ? '' : `<button class="x" aria-label="Close ${esc(s.title)}">${I.x}</button>`}</span>`).join('')}</div><div class="r"><button class="new" aria-label="New session" title="New session">${I.plus}</button><s></s><button class="btune" aria-label="Session options" title="Session options">${I.tune}</button><button class="bmore" aria-label="More" title="More">${I.dots}</button></div>`;
   $$('.tabrow > span', chatTabs).forEach((t, i) => {
     const s = sessions[i];
@@ -1876,7 +2035,8 @@ const renderChat = () => {
     open.ondblclick = () => rename(s);
     if (x) x.onclick = () => shutSession(s);
   });
-  $('.tabrow .sel', chatTabs)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  $('.tabrow', chatTabs).scrollLeft = at;
+  strip($('.tabrow', chatTabs));
   $('.new', chatTabs).onclick = newSession;
   $('.btune', chatTabs).onclick = (e) => sessionCard(e.currentTarget);
   $('.bmore', chatTabs).onclick = (e) =>
@@ -2327,6 +2487,7 @@ function sync() {
       return s;
     }),
   );
+  strip($('.ttabs', W));
   const isMd = T.file.endsWith('.md');
   const preview = isMd && mdPreview;
   $('.tview', W).hidden = !isMd;
@@ -2334,7 +2495,8 @@ function sync() {
   T.box.hidden = preview || !T.file;
   mdView.hidden = !preview && !!T.file;
   mdView.innerHTML = T.file ? markdown(files[T.file] ?? '') : '<p class="empty">Nothing here</p>';
-  $('.crumb', W).innerHTML = T.file && `sandcurl › ${T.file.split('/').slice(0, -1).map((d) => `${esc(d)} › `).join('')}<b>${esc(base(T.file))}</b>`;
+  crumbs();
+  drawMap();
   $('.where', W).innerHTML = noteText || (T.file && `${fi(T.file)}<span>${esc(T.file.slice(0, T.file.length - base(T.file).length))}<b>${esc(base(T.file))}</b></span>${n && T.file === PAGE ? `<span class="err">⊗ ${n}</span>` : ''}`);
   $('.git', W).innerHTML = `${I.branch}${esc(worktree)}${changed ? ` › ${changed} changed file${changed > 1 ? 's' : ''}` : ''}${/\.ts$/.test(T.file) ? '<span class="lsp">· typescript-language-server</span><i></i>' : ''}`;
 
@@ -2351,7 +2513,10 @@ function sync() {
   ff.setAttribute('aria-label', ff.title);
 
   const t = $('.edit .btabs', B);
-  t.innerHTML = `<div class="nav">${showFiles ? '' : `<button class="fshow" aria-label="Show project tree" title="Show project tree">${I.side}</button>`}<button class="bback" ${histPos <= 0 ? 'disabled' : ''} aria-label="Back">${I.back}</button><button class="bfwd" ${histPos >= fileHist.length - 1 ? 'disabled' : ''} aria-label="Forward">${I.fwd}</button></div>${boTabs.map((f) => `<span class="${!reviewing && f === E.file ? 'sel' : ''}" data-t="${esc(f)}"><button>${fi(f)}${esc(base(f))}</button><button class="x" aria-label="Close ${esc(base(f))}">${I.x}</button></span>`).join('')}${reviewing ? `<span class="sel"><button>${I.diff}Changes</button><button class="x rx" aria-label="Close Changes">${I.x}</button></span>` : ''}`;
+  const scrolled = $('.tabrow', t)?.scrollLeft || 0;
+  t.innerHTML = `<div class="nav">${showFiles ? '' : `<button class="fshow" aria-label="Show project tree" title="Show project tree">${I.side}</button>`}<button class="bback" ${histPos <= 0 ? 'disabled' : ''} aria-label="Back">${I.back}</button><button class="bfwd" ${histPos >= fileHist.length - 1 ? 'disabled' : ''} aria-label="Forward">${I.fwd}</button></div><div class="tabrow">${boTabs.map((f) => `<span class="${!reviewing && f === E.file ? 'sel' : ''}" data-t="${esc(f)}"><button>${fi(f)}${esc(base(f))}</button><button class="x" aria-label="Close ${esc(base(f))}">${I.x}</button></span>`).join('')}${reviewing ? `<span class="sel"><button>${I.diff}Changes</button><button class="x rx" aria-label="Close Changes">${I.x}</button></span>` : ''}</div>`;
+  $('.tabrow', t).scrollLeft = scrolled;
+  strip($('.tabrow', t));
   if (!showFiles) {
     $('.fshow', t).onclick = () => {
       layout(boLayout, true);

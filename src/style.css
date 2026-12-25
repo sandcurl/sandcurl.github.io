@@ -564,6 +564,8 @@ h1 {
   background: #151c2b;
 }
 
+.root.at,
+.tree .at,
 .tree [aria-current="true"] {
   background: #202327;
 }
@@ -635,6 +637,65 @@ h1 {
 .crumb {
   color: #6b6f76;
   padding: 10px 8px 0;
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.crumb button {
+  border-radius: 2px;
+}
+
+.crumb .sep {
+  width: 3ch;
+  text-align: center;
+  border-radius: 6px;
+  color: #45494e;
+}
+
+.crumb button:hover,
+.crumb [aria-expanded="true"] {
+  background: #181b1e;
+  color: #fff;
+}
+
+.pop.browse {
+  overflow: auto;
+}
+
+.browse button span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.browse .sel {
+  background: #1c1f23;
+  color: #fff;
+}
+
+.tmap {
+  display: none;
+  grid-area: 1 / 1;
+  justify-self: end;
+  align-self: start;
+  position: sticky;
+  margin-top: var(--pt);
+  top: var(--pt);
+  right: 8px;
+  z-index: 2;
+  width: 96px;
+  background: #0d1013;
+  cursor: default;
+  touch-action: none;
+}
+
+.wide .tmap {
+  display: block;
+}
+
+#w-tie.wide .ed pre {
+  padding-right: 120px;
 }
 
 .crumb b {
@@ -1191,7 +1252,8 @@ h1 {
 
 .bbar {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   align-items: center;
   padding: 7px 12px 7px 16px;
 }
@@ -1870,7 +1932,10 @@ form button:hover {
 
 .ttabs {
   min-width: 0;
-  overflow: hidden;
+}
+
+.ttabs > span {
+  flex: none;
 }
 
 .tview {
@@ -2142,6 +2207,8 @@ form button:hover {
 
 /* Bo: title bar */
 .bbar {
+  container-type: inline-size;
+  column-gap: 8px;
   padding: 8px 10px 8px 16px;
 }
 
@@ -2164,6 +2231,16 @@ form button:hover {
 .layouts button {
   width: 34px;
   justify-content: center;
+}
+
+@container (max-width: 620px) {
+  .mid button:not(.count) > :is(b, .ic + b + .ic) {
+    display: none;
+  }
+
+  .layouts button {
+    width: 30px;
+  }
 }
 
 .pill i {
@@ -2872,13 +2949,17 @@ textarea.field {
   display: flex;
   gap: 4px;
   min-width: 0;
+}
+
+.tabrow,
+.ttabs {
   overflow: auto;
   scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
 }
 
 .tabrow > span {
   flex: none;
-  max-width: 170px;
 }
 
 .btabs b {
@@ -2894,7 +2975,6 @@ textarea.field {
 
 .btabs .r {
   align-items: center;
-  margin-left: 0;
 }
 
 .btabs .r [aria-expanded="true"] {
@@ -2977,7 +3057,15 @@ form button:disabled {
   body {
     background: #141414;
     color: #ececec;
+  }
+
+  html {
     color-scheme: dark;
+  }
+
+  /* Safari's pretty wrapping breaks lines early */
+  .rows span {
+    text-wrap: wrap;
   }
 
   .page {
