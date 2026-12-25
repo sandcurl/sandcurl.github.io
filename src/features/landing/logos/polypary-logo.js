@@ -5,29 +5,34 @@ import { toolLinks } from '../elements.js';
 import { playOnce } from './play-once.js';
 
 const NO_BLOCK = -1;
-const OPEN_DELAY = 380;
-const BLOCK_DELAY = 260;
+const OPEN_DELAY = 500;
+const BLOCK_DELAY = 440;
 const CLOSE_DELAY = 240;
 
 const logo = query('svg', toolLinks.polypary);
 const blocks = queryAll('g', logo);
+const [callingIndex, ...calledIndexes] = blocks.keys();
+const flows = queryAll('.flow', logo);
 
 function highlightBlock(activeIndex) {
   logo.classList.add('apart');
   logo.classList.toggle('run', activeIndex !== NO_BLOCK);
 
-  blocks.forEach((block, index) => {
-    block.classList.toggle('now', index === activeIndex);
+  calledIndexes.forEach((blockIndex, flowIndex) => {
+    const isActive = blockIndex === activeIndex;
+
+    blocks[blockIndex].classList.toggle('now', isActive);
+    flows[flowIndex].classList.toggle('now', isActive);
   });
 }
 
 const joinBlocks = () => logo.classList.remove('apart', 'run');
 
 async function runThroughBlocks() {
-  highlightBlock(NO_BLOCK);
+  highlightBlock(callingIndex);
   await wait(OPEN_DELAY);
 
-  for (const index of blocks.keys()) {
+  for (const index of calledIndexes) {
     if (toolActivity.isGraphPlaying) return;
 
     highlightBlock(index);
