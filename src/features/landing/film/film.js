@@ -1,5 +1,5 @@
 import { createElement, query } from '../../../shared/dom.js';
-import { phoneLayout, prefersReducedMotion } from '../../../shared/environment.js';
+import { filmLayout, prefersReducedMotion } from '../../../shared/environment.js';
 import { toolChanged } from '../../../shared/navigation.js';
 import { toolLinks, toolRows } from '../elements.js';
 import boFilm from '../../../../media/bo.mp4';
@@ -40,5 +40,5 @@ function showFilm(tool) {
 toolChanged.subscribe((tool) => {
   query('.film')?.remove();
 
-  if (tool && phoneLayout.matches) showFilm(tool);
+  if (tool && filmLayout.matches) showFilm(tool);
 });

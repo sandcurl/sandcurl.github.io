@@ -42,7 +42,7 @@ a > .out {
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1279px) {
   .more {
     gap: 24px;
     width: 100%;

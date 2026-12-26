@@ -15,7 +15,7 @@
   }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1279px) {
   .film + .src {
     margin: 0 0 8px;
     padding: 0 !important;
@@ -26,7 +26,7 @@
   }
 }
 
-@media (min-width: 1001px) {
+@media (min-width: 1280px) {
   .film {
     display: none;
   }

@@ -1,5 +1,5 @@
 import { closeTopOverlay } from './escape-key.js';
-import { phoneLayout } from './environment.js';
+import { filmLayout } from './environment.js';
 import { queryAll } from './dom.js';
 import { TOOL_IDS } from './page/page.js';
 import { createSignal } from './signal.js';
@@ -58,7 +58,7 @@ export function openTool(tool, { addToHistory = true } = {}) {
   updateAddress(tool, addToHistory);
   toolChanged.emit(tool, previousTool);
 
-  if (!phoneLayout.matches) toolWindowOpened.emit(tool);
+  if (!filmLayout.matches) toolWindowOpened.emit(tool);
 }
 
 export const closeTool = () => openTool('');
@@ -91,7 +91,7 @@ export function startNavigation() {
     if (navigation.tool) closeTool();
   });
 
-  phoneLayout.onchange = () => openTool(navigation.tool, { addToHistory: false });
+  filmLayout.onchange = () => openTool(navigation.tool, { addToHistory: false });
 
   const initialTool = toolFromAddress();
   if (initialTool) openTool(initialTool, { addToHistory: false });

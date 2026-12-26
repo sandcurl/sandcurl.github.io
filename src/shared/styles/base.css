@@ -75,7 +75,7 @@ code {
   font: inherit;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1279px) {
   body {
     background: #141414;
     color: #ececec;

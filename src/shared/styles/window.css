@@ -93,7 +93,7 @@
   border-radius: 1px;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1279px) {
   .win {
     display: none;
   }
