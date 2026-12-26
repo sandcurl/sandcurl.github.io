@@ -1,4 +1,4 @@
-<img src="assets/hero.webp" width="100%" alt="The Sandcurl website with Polypary open on desktop, next to a phone playing the film of tie">
+<img src="assets/hero.webp" width="100%" alt="The Sandcurl website with Bo open on desktop, next to a phone playing the film of tie">
 
 <table>
 <tr>
@@ -12,6 +12,10 @@
 <tr>
 <td align="center" width="72"><a href="https://github.com/sandcurl/bo"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bo-dark.svg"><img src="assets/bo-light.svg" alt="Bo" width="44"></picture></a></td>
 <td width="728"><a href="https://github.com/sandcurl/bo">Bo</a> is an editor when you want one, and an agent when you don’t.</td>
+</tr>
+<tr>
+<td align="center" width="72"><a href="https://github.com/sandcurl/goblin"><img src="assets/goblin.webp" alt="Goblin" width="36"></a></td>
+<td width="728"><a href="https://github.com/sandcurl/goblin">Goblin</a> cuts the tokens your agent needs to write Go.</td>
 </tr>
 </table>
 
