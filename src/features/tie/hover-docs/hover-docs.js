@@ -1,12 +1,14 @@
+import { highlight } from '../../../shared/code-editor/highlight.js';
 import { createElement, escapeHtml, html, query } from '../../../shared/dom.js';
 import { isTouchDevice } from '../../../shared/environment.js';
 import { leavingTool } from '../../../shared/navigation.js';
 import { clamp } from '../../../shared/numbers.js';
-import { pageProblems } from '../../../shared/page/page-problems.js';
+import { problemsIn } from '../../../shared/page/page-problems.js';
 import { parsePropertyLine } from '../../../shared/page/page-rules.js';
 import { workspace } from '../../../shared/workspace/workspace.js';
 import { popup } from '../popup/popup.js';
 import { editor, tieWindow } from '../window/window.js';
+import { describeSymbol } from './symbols.js';
 
 const HOVER_DELAY = 400;
 const LINE_HEIGHT = 22;
@@ -29,31 +31,43 @@ function characterAt(event) {
   if (!firstLine) return null;
 
   const box = firstLine.getBoundingClientRect();
-  const characterWidth = query('.block', editor.element)?.offsetWidth || DEFAULT_CHARACTER_WIDTH;
+  const block = query('.block', editor.element);
+  const characterWidth = block?.getBoundingClientRect().width || DEFAULT_CHARACTER_WIDTH;
 
   const lineIndex = Math.floor((event.clientY - box.y) / LINE_HEIGHT);
   const column = Math.floor((event.clientX - box.x) / characterWidth);
-  const line = editor.textarea.value.split('\n')[lineIndex];
+  const lines = editor.textarea.value.split('\n');
+  const line = lines[lineIndex];
 
   if (!line || column < 0 || column >= line.length) return null;
 
-  return { line, lineIndex, firstLineTop: box.y };
+  return { lines, line, lineIndex, column, firstLineTop: box.y };
 }
 
-function renderDocs({ line, lineIndex }) {
-  if (pageProblems.has(lineIndex)) {
-    return `<p class="err">${escapeHtml(pageProblems.get(lineIndex))}</p>`;
+function renderSymbol({ signature, importedName, description }) {
+  return html`
+    <p>${highlight(signature)}</p>
+    ${importedName && `<p>${highlight(`import ${importedName}`)}</p>`}
+    ${description && `<p class="doc-desc">${description}</p>`}
+  `;
+}
+
+function renderDocs({ lines, line, lineIndex, column }) {
+  const problem = problemsIn(editor.file).get(lineIndex);
+
+  if (problem && column >= problem.start && column < problem.end) {
+    return `<p class="err">${escapeHtml(problem.message)}</p>`;
   }
 
-  const property = parsePropertyLine(line);
-  if (!property) return '';
+  const property = editor.file === workspace.pagePath && parsePropertyLine(line);
 
-  const { name, rule } = property;
+  if (property) {
+    const { type, description } = property.rule;
+    return renderSymbol({ signature: `(property) ${property.name}: ${type}`, description });
+  }
 
-  return html`
-    <p>(property) <span class="y">${name}</span>: <span class="k">${rule.type}</span></p>
-    <p class="doc-desc">${rule.description}</p>
-  `;
+  const symbol = describeSymbol(editor.file, lines, { lineIndex, column });
+  return symbol ? renderSymbol(symbol) : '';
 }
 
 function placeTooltip(event, { lineIndex, firstLineTop }) {
@@ -82,7 +96,7 @@ function showDocs(event) {
 
 function showDocsAfterDelay(event) {
   hideDocs();
-  if (event.buttons || popup.element || editor.file !== workspace.pagePath) return;
+  if (event.buttons || popup.element || !editor.file.endsWith('.ts')) return;
 
   hoverTimer = setTimeout(() => showDocs(event), HOVER_DELAY);
 }

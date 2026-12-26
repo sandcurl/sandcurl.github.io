@@ -39,8 +39,15 @@ export const icons = {
   eye: lineIcon(
     'M1.500 8S4 3.500 8 3.500 14.500 8 14.500 8 12 12.500 8 12.500 1.500 8 1.500 8zM8 9.800a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z',
   ),
+  problem: lineIcon(
+    'M8 14A6 6 0 1 0 8 2a6 6 0 0 0 0 12zM6 6l4 4M10 6l-4 4',
+  ),
   file: lineIcon('M4 2h5l3 3v9H4zM9 2v3h3'),
 };
+
+export const problemBadge = (count) => html`
+  <span class="problem-badge">${icons.problem}${count}</span>
+`;
 
 const plainFileIcon = icons.file.replace('class="ic"', 'class="ic fi"');
 

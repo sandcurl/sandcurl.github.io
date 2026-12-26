@@ -3,6 +3,7 @@ import { toolChanged } from '../../../shared/navigation.js';
 import { TOOL_IDS } from '../../../shared/page/page.js';
 import { toolLinks } from '../elements.js';
 import { playBoLogo } from './bo-logo.js';
+import { playGoblinLogo } from './goblin-logo.js';
 import { playPolyparyLogo } from './polypary-logo.js';
 import { playTieLogo } from './tie-logo.js';
 
@@ -10,6 +11,7 @@ const PLAY_LOGO = {
   tie: playTieLogo,
   polypary: playPolyparyLogo,
   bo: playBoLogo,
+  goblin: playGoblinLogo,
 };
 
 TOOL_IDS.forEach((id) => {

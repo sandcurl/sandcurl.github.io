@@ -17,9 +17,9 @@ export function showNotice(text) {
   }, NOTICE_DURATION);
 }
 
-export function copyText(text) {
+export function copyText(text, message = 'Copied') {
   navigator.clipboard?.writeText(text).then(
-    () => showNotice('Copied'),
+    () => showNotice(message),
     () => showNotice('Could not copy'),
   );
 }

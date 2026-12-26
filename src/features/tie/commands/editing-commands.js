@@ -32,7 +32,7 @@ export function wordAtCursor() {
   return before + after;
 }
 
-function findDefinition(word) {
+export function findDefinition(word) {
   if (!/^\w+$/.test(word)) return null;
 
   const definition = new RegExp(`(function|const) ${word}\\b`);

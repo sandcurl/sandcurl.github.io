@@ -1,8 +1,9 @@
 import { mapKeys } from '../../../shared/collections.js';
 import { createElement, escapeHtml, html, query } from '../../../shared/dom.js';
-import { fileIcon } from '../../../shared/icons.js';
+import { fileIcon, problemBadge } from '../../../shared/icons.js';
 import { editorRequested, toolWindowOpened } from '../../../shared/navigation.js';
 import { isTouchDevice } from '../../../shared/environment.js';
+import { problemsIn } from '../../../shared/page/page-problems.js';
 import { page } from '../../../shared/page/page.js';
 import { baseName } from '../../../shared/paths.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
@@ -69,11 +70,17 @@ function createTab(path) {
   const name = escapeHtml(baseName(path));
   const isUnsaved = fileExists(path) && workspace.files[path] !== tabs.savedFiles[path];
 
+  const problemCount = problemsIn(path).size;
+
   const tab = createElement(
     'span',
     path === editor.file ? 'sel' : '',
     html`
-      <button>${fileIcon(withoutDiffExtension(path))}${name}${isUnsaved && '*'}</button>
+      <button>
+        ${fileIcon(withoutDiffExtension(path))}
+        ${name}${isUnsaved && '*'}
+        ${problemCount > 0 && problemBadge(problemCount)}
+      </button>
       <button class="x" aria-label="Close ${name}">×</button>
     `,
   );

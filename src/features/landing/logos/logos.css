@@ -84,3 +84,21 @@
 .poly.run .b2.now {
   transition-delay: 0s, 0.16s;
 }
+
+/* 91 frames side by side: eats a token, then cackles */
+.goblin-icon {
+  justify-self: center;
+  width: 30px;
+  aspect-ratio: 72 / 71;
+  background: url(/media/goblin-icon.webp) 0 0 / 9100% 100%;
+}
+
+.goblin-icon.playing {
+  animation: goblin-act 3.8s steps(91, jump-none);
+}
+
+@keyframes goblin-act {
+  to {
+    background-position-x: 100%;
+  }
+}

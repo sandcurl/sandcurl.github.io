@@ -52,3 +52,5 @@
 @import './features/bo/search/search.css';
 @import './features/bo/quick-open/quick-open.css';
 @import './features/bo/terminal/terminal.css';
+
+@import './features/goblin/goblin.css';

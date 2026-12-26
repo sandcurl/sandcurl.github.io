@@ -24,7 +24,7 @@ function runTests() {
   if (!pageProblems.size) return '\n ✓ src/page.ts (5 values)\n';
 
   return [...pageProblems]
-    .map(([lineIndex, problem]) => `${workspace.pagePath}:${lineIndex + 1} - error: ${problem}`)
+    .map(([lineIndex, { message }]) => `${workspace.pagePath}:${lineIndex + 1} - error: ${message}`)
     .join('\n');
 }
 

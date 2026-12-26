@@ -4,6 +4,8 @@ import { toolChanged } from '../../../shared/navigation.js';
 import { toolLinks, toolRows } from '../elements.js';
 import boFilm from '../../../../media/bo.mp4';
 import boPoster from '../../../../media/bo.jpg';
+import goblinFilm from '../../../../media/goblin.mp4';
+import goblinPoster from '../../../../media/goblin.jpg';
 import polyparyFilm from '../../../../media/polypary.mp4';
 import polyparyPoster from '../../../../media/polypary.jpg';
 import tieFilm from '../../../../media/tie.mp4';
@@ -13,6 +15,7 @@ const FILMS = {
   tie: { src: tieFilm, poster: tiePoster },
   polypary: { src: polyparyFilm, poster: polyparyPoster },
   bo: { src: boFilm, poster: boPoster },
+  goblin: { src: goblinFilm, poster: goblinPoster },
 };
 
 const PLAYER_OPTIONS = {

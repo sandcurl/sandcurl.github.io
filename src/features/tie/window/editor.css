@@ -1,6 +1,6 @@
 #w-tie .ed {
   --pt: 12px;
-  --pad: 62px;
+  --pad: 76px;
   --lh: 22px;
   --ng: 22px;
   --num: #6b6f76;
@@ -30,15 +30,21 @@
   background: #e2c08d;
 }
 
-#w-tie .ln.bad:before {
-  content: '⊗ ' attr(data-n);
-  color: #d76a6a;
+#w-tie .ln .problem-badge {
+  display: flex;
+  position: absolute;
+  right: calc(100% + var(--ng) + 3ch);
+  height: 100%;
+  color: #d4d4d4;
 }
 
-#w-tie .ln.bad .t {
+#w-tie .ln u,
+#w-tie .ln u span {
+  text-underline-offset: 3px;
+}
+
+#w-tie .ln u span {
   text-decoration: underline;
-  text-decoration-color: #c46262;
-  text-underline-offset: 4px;
 }
 
 .ln.no:before {

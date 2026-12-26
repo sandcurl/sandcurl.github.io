@@ -4,6 +4,7 @@ export const TOOL_NAMES = {
   tie: 'tie',
   polypary: 'Polypary',
   bo: 'Bo',
+  goblin: 'Goblin',
 };
 
 export const TOOL_IDS = Object.keys(TOOL_NAMES);

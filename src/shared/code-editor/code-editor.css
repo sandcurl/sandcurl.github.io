@@ -58,6 +58,10 @@
   text-align: right;
 }
 
+.ln .problem-badge {
+  display: none;
+}
+
 .k {
   color: var(--k);
 }

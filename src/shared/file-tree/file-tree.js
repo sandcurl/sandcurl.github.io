@@ -1,5 +1,5 @@
 import { escapeHtml, html, queryAll } from '../dom.js';
-import { fileIcon, icons } from '../icons.js';
+import { fileIcon, icons, problemBadge } from '../icons.js';
 import { baseName, folderContents, joinPath } from '../paths.js';
 import { refreshWindows } from '../refresh.js';
 import { fileStatus, listPaths } from '../workspace/workspace.js';
@@ -10,9 +10,10 @@ function toggleFolder(collapsedFolders, folder) {
   refreshWindows();
 }
 
-function renderFile(path, depth, { currentFile, showsStatus }) {
+function renderFile(path, depth, { currentFile, showsStatus, countProblems }) {
   const status = fileStatus(path);
   const statusClass = status.toLowerCase();
+  const problemCount = countProblems?.(path) ?? 0;
 
   return html`
     <button
@@ -21,13 +22,14 @@ function renderFile(path, depth, { currentFile, showsStatus }) {
       aria-current="${String(path === currentFile)}"
     >
       ${fileIcon(path)}
-      <span class="${statusClass}">${escapeHtml(baseName(path))}</span>
+      <span class="${problemCount ? 'bad' : statusClass}">${escapeHtml(baseName(path))}</span>
+      ${problemCount > 0 && problemBadge(problemCount)}
       ${status && showsStatus && `<em class="${statusClass}">${status}</em>`}
     </button>
   `;
 }
 
-function renderFolder(path, depth, isOpen, chevrons) {
+function renderFolder(path, depth, isOpen, { chevrons = icons, hasProblems }) {
   return html`
     <button
       class="dir"
@@ -36,13 +38,13 @@ function renderFolder(path, depth, isOpen, chevrons) {
       aria-expanded="${String(isOpen)}"
     >
       ${isOpen ? chevrons.chevronDown : chevrons.chevronRight}
-      ${escapeHtml(baseName(path))}
+      <span class="${hasProblems && 'bad'}">${escapeHtml(baseName(path))}</span>
     </button>
   `;
 }
 
 export function renderFileTree(host, options) {
-  const { collapsedFolders, chevrons = icons, hidden, ignored, onOpen, onContextMenu } = options;
+  const { collapsedFolders, countProblems, chevrons, hidden, ignored, onOpen, onContextMenu } = options;
   const paths = listPaths({ hidden, ignored });
 
   const renderLevel = (parent, depth) => {
@@ -52,8 +54,11 @@ export function renderFileTree(host, options) {
       const path = joinPath(parent, name);
       const isOpen = !collapsedFolders.has(path);
 
+      const hasProblems = paths.some((file) => file.startsWith(`${path}/`) && countProblems?.(file));
+
       return (
-        renderFolder(path, depth, isOpen, chevrons) + (isOpen ? renderLevel(path, depth + 1) : '')
+        renderFolder(path, depth, isOpen, { chevrons, hasProblems }) +
+        (isOpen ? renderLevel(path, depth + 1) : '')
       );
     });
 

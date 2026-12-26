@@ -28,6 +28,14 @@
   color: #e2c08d;
 }
 
+.tree .bad {
+  color: #c46262;
+}
+
+.tree .problem-badge {
+  margin-left: auto;
+}
+
 .tree .a {
   color: #6fcf7f;
 }

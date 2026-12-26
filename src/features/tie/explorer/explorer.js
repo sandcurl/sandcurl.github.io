@@ -2,6 +2,7 @@ import { mapSet } from '../../../shared/collections.js';
 import { query, queryAll } from '../../../shared/dom.js';
 import { createFileOperations, removePath } from '../../../shared/file-tree/file-operations.js';
 import { renderFileTree } from '../../../shared/file-tree/file-tree.js';
+import { problemsIn } from '../../../shared/page/page-problems.js';
 import { ancestorFolders, parentFolder } from '../../../shared/paths.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
 import { isProtected, pathsMoved } from '../../../shared/workspace/workspace.js';
@@ -81,6 +82,7 @@ onRefresh(() => {
   renderFileTree(fileTree, {
     ...explorerOptions,
     currentFile: editor.file,
+    countProblems: (path) => problemsIn(path).size,
     onOpen: openFile,
     onContextMenu: showContextMenu,
   });

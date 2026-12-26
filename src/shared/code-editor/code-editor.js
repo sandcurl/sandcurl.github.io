@@ -1,7 +1,8 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../dom.js';
 import { isTouchDevice } from '../environment.js';
+import { problemBadge } from '../icons.js';
 import { clamp } from '../numbers.js';
-import { pageProblems } from '../page/page-problems.js';
+import { problemsIn } from '../page/page-problems.js';
 import { refreshWindows } from '../refresh.js';
 import { createSignal } from '../signal.js';
 import { diffFile, diffText } from '../workspace/diff.js';
@@ -32,7 +33,7 @@ function changedLineIndexes(path) {
   return new Set(added.map((line) => line.lineNumber - 1));
 }
 
-function cursorPosition(textarea) {
+export function cursorPosition(textarea) {
   const linesBefore = textarea.value.slice(0, textarea.selectionStart).split('\n');
 
   return { line: linesBefore.length - 1, column: linesBefore.at(-1).length };
@@ -46,12 +47,21 @@ function renderBlockCursor(line, column) {
   return `<span class="block" style="left:${column}ch">${character}</span>`;
 }
 
+function renderCode(line, problem) {
+  if (!problem) return highlight(line) || ' ';
+
+  const { start, end } = problem;
+  const wrongPart = highlight(line.slice(start, end)) || ' ';
+
+  return `${highlight(line.slice(0, start))}<u>${wrongPart}</u>${highlight(line.slice(end))}`;
+}
+
 function renderLines({ path, textarea, hasBlockCursor }) {
   const cursor = cursorPosition(textarea);
   const isFocused = document.activeElement === textarea;
   const hasSelection = textarea.selectionStart !== textarea.selectionEnd;
   const changedIndexes = changedLineIndexes(path);
-  const problems = path === workspace.pagePath ? pageProblems : new Map();
+  const problems = problemsIn(path);
 
   const lines = textarea.value.split('\n').map((line, index) => {
     const isCurrent = index === cursor.line;
@@ -59,16 +69,16 @@ function renderLines({ path, textarea, hasBlockCursor }) {
     const lineClasses = [
       'ln',
       isCurrent && (isFocused || hasBlockCursor) && 'cur',
-      problems.has(index) && 'bad',
       changedIndexes.has(index) && 'mod',
     ];
 
     const textClass = `t${(isDiff(path) && DIFF_CLASSES[line[0]]) || ''}`;
-    const text = isDiff(path) ? escapeHtml(line) : highlight(line) || ' ';
+    const text = isDiff(path) ? escapeHtml(line) : renderCode(line, problems.get(index));
     const showsBlockCursor = hasBlockCursor && isCurrent && !hasSelection;
 
     return html`
       <div class="${lineClasses.filter(Boolean).join(' ')}" data-n="${index + 1}">
+        ${problems.has(index) && problemBadge(1)}
         <span class="${textClass}">${text}</span>
         ${showsBlockCursor && renderBlockCursor(line, cursor.column)}
       </div>
@@ -129,11 +139,11 @@ export function createCodeEditor(host, { hasBlockCursor = false } = {}) {
       if (!isTouchDevice) editor.focus();
     },
 
-    goToLine(lineNumber) {
+    goToLine(lineNumber, column = 0) {
       const lines = textarea.value.split('\n');
       const index = clamp(lineNumber, 1, lines.length) - 1;
       const linesBefore = lines.slice(0, index).map((line) => `${line}\n`);
-      const position = linesBefore.join('').length;
+      const position = linesBefore.join('').length + column;
 
       editor.focusWithoutTouch();
       textarea.setSelectionRange(position, position);

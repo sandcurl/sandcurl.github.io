@@ -63,8 +63,14 @@ const main = html`
 
 const statusBar = html`
   <div class="tfoot">
-    <button class="where" title="Copy path"></button>
-    <button class="git" title="Show Git Diff"></button>
+    <div>
+      <button class="where" title="Copy relative path"></button>
+      <button class="problems" title="Go to next error"></button>
+    </div>
+    <div>
+      <button class="git" title="Copy branch name"></button>
+      <span class="repo-state"></span>
+    </div>
   </div>
 `;
 

@@ -3,7 +3,7 @@ import { refreshWindows } from '../refresh.js';
 import { workspace } from '../workspace/workspace.js';
 import { formatPage } from './page-format.js';
 import { pageProblems } from './page-problems.js';
-import { parsePropertyLine } from './page-rules.js';
+import { describeProblem, parsePropertyLine } from './page-rules.js';
 import { page, pageChanged, restoreInitialPage } from './page.js';
 
 function parseJson(text) {
@@ -25,7 +25,7 @@ function readPageFile() {
     const value = parseJson(text);
 
     if (value !== undefined && rule.isValid(value)) page[name] = value;
-    else pageProblems.set(index, rule.problem);
+    else pageProblems.set(index, describeProblem(line, property));
   });
 
   pageChanged.emit();

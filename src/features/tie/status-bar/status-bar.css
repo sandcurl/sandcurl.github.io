@@ -12,6 +12,17 @@
   color: #6b6f76;
 }
 
+.problem-badge {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.problem-badge .ic {
+  color: #c46262;
+}
+
+.tfoot > div,
 .tfoot span {
   display: flex;
   gap: 8px;
@@ -44,6 +55,28 @@
   color: #c8ccd2;
 }
 
+.tfoot .where:hover span,
+.tfoot .git:hover span {
+  text-decoration: underline;
+}
+
 .tfoot .where span {
   gap: 0;
+}
+
+.tfoot .problems {
+  color: #d4d4d4;
+}
+
+.tfoot .problems:empty {
+  display: none;
+}
+
+.tfoot .problems:before {
+  content: '·';
+  color: #6b6f76;
+}
+
+.tfoot .problem-badge {
+  gap: 3px;
 }

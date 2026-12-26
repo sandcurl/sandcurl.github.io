@@ -1,6 +1,7 @@
 import { TOOL_IDS } from './page.js';
 
 const PROPERTY = /^\s*(\w+)\s*:\s*(.*?)\s*,?\s*$/;
+const QUOTED = /"(?:[^"\\]|\\.)*"/g;
 const COLOR_WITH_ALPHA = /^#(.{4}|.{8})$/;
 const MIN_TITLE_SIZE = 14;
 const MAX_TITLE_SIZE = 96;
@@ -18,6 +19,19 @@ const isToolOrder = (value) =>
   value.length > 0 &&
   value.every((id) => TOOL_IDS.includes(id)) &&
   new Set(value).size === value.length;
+
+function findWrongTool(text) {
+  const seen = new Set();
+
+  for (const { 0: quoted, index } of text.matchAll(QUOTED)) {
+    const id = quoted.slice(1, -1);
+    if (!TOOL_IDS.includes(id) || seen.has(id)) return { offset: index, length: quoted.length };
+
+    seen.add(id);
+  }
+
+  return null;
+}
 
 const PAGE_RULES = {
   title: {
@@ -46,7 +60,8 @@ const PAGE_RULES = {
   },
   order: {
     isValid: isToolOrder,
-    problem: 'order lists "tie", "polypary" and "bo", once each.',
+    problem: 'order lists "tie", "polypary", "bo" and "goblin", once each.',
+    findWrongPart: findWrongTool,
     type: 'Tool[]',
     description: 'The tools, top to bottom. Leave one out to hide it.',
   },
@@ -57,4 +72,12 @@ export function parsePropertyLine(line) {
   if (!Object.hasOwn(PAGE_RULES, name)) return null;
 
   return { name, text, rule: PAGE_RULES[name] };
+}
+
+export function describeProblem(line, { text, rule }) {
+  const valueStart = line.indexOf(text, line.indexOf(':') + 1);
+  const { offset, length } = rule.findWrongPart?.(text) ?? { offset: 0, length: text.length };
+  const start = valueStart + offset;
+
+  return { message: rule.problem, start, end: start + Math.max(1, length) };
 }
