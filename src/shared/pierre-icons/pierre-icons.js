@@ -29,6 +29,7 @@ export const icons = {
   github: icon('github'),
   minus: icon('minus'),
   newFolder: icon('folder-plus'),
+  openFolder: icon('folder-open'),
   pencil: icon('pencil'),
   plus: icon('plus'),
   review: icon('diffstat'),
