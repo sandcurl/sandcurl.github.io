@@ -1,4 +1,4 @@
-import { icons } from '../../../shared/icons.js';
+import { icons } from '../icons/icons.js';
 import { closeMenu, showMenu } from '../overlays/overlays.js';
 import { enabledSkills } from '../skills/kit.js';
 import { messageForm, messageInput } from '../window/window.js';
@@ -16,7 +16,7 @@ export function updateSkillMenu(onSelect) {
   const items = skills.map(({ name, when }) => ({
     label: `/${name}`,
     description: when,
-    icon: icons.sparkle,
+    icon: icons.skill,
     run: () => onSelect(`/${name} `),
   }));
 

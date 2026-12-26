@@ -1,12 +1,12 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
+import { icons } from '../icons/icons.js';
 import { closeButton, closeOverlays, showDialog } from '../overlays/overlays.js';
 import { boWindow } from '../window/window.js';
 import { isNameTaken, kit } from './kit.js';
 
 const KINDS = {
-  agent: { heading: 'Agents', icon: icons.cube },
-  skill: { heading: 'Skills', icon: icons.sparkle },
+  agent: { heading: 'Agents', icon: icons.agent },
+  skill: { heading: 'Skills', icon: icons.skill },
 };
 
 const dialogMarkup = html`

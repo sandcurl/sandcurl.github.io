@@ -1,8 +1,10 @@
 import { highlight } from '../../../shared/code-editor/highlight.js';
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
+import { navigation } from '../../../shared/navigation.js';
 import { clamp } from '../../../shared/numbers.js';
 import { workspace } from '../../../shared/workspace/workspace.js';
+import { icons } from '../icons/icons.js';
 import { closeOverlays, showChoices, showDialog } from '../overlays/overlays.js';
 import { boWindow } from '../window/window.js';
 import { findResults, SCOPES } from './search-results.js';
@@ -146,3 +148,11 @@ function openSearch() {
 }
 
 query('.bfind', boWindow).onclick = openSearch;
+
+addEventListener('keydown', (event) => {
+  const isShortcut = (event.metaKey || event.ctrlKey) && event.key === 'k';
+  if (navigation.tool !== 'bo' || !isShortcut) return;
+
+  event.preventDefault();
+  openSearch();
+});

@@ -1,9 +1,9 @@
 import { escapeHtml } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
 import { writePageFile } from '../../../shared/page/page-file.js';
 import { isSameValue, page } from '../../../shared/page/page.js';
 import { wait } from '../../../shared/timing.js';
 import { workspace } from '../../../shared/workspace/workspace.js';
+import { icons } from '../icons/icons.js';
 import {
   agentStatusChanged,
   NEW_SESSION_TITLE,
@@ -85,7 +85,7 @@ async function respond({ session, message, answer, isCurrent, setMood }) {
   answer.hideProgress();
 
   const skill = findSkill(message);
-  if (skill) answer.addStep(`${icons.sparkle}Used ${escapeHtml(skill.name)}`);
+  if (skill) answer.addStep(`${icons.skill}Used ${escapeHtml(skill.name)}`);
 
   const request = understand(withoutMentions(skill?.message ?? message));
 

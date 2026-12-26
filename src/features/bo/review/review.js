@@ -1,6 +1,6 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { removePath } from '../../../shared/file-tree/file-operations.js';
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import {
   refreshEverything,
   reopenPageFile,
@@ -11,6 +11,7 @@ import { page } from '../../../shared/page/page.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
 import { changedLines, countChanges } from '../../../shared/workspace/diff.js';
 import { changedFiles, workspace } from '../../../shared/workspace/workspace.js';
+import { icons } from '../icons/icons.js';
 import { reviewPane } from '../window/window.js';
 import { addedLine, removedLine } from './diff-lines.js';
 import { review } from './review-state.js';
@@ -104,7 +105,7 @@ function renderAgentEdits() {
   reviewPane.innerHTML = html`
     ${renderSessionBar(edits, openEdits)}
     <div class="file">
-      <div class="rbar">${icons.typescript}${workspace.pagePath}</div>
+      <div class="rbar">${fileIcon(workspace.pagePath)}${workspace.pagePath}</div>
     </div>
   `;
 

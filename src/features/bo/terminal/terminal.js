@@ -1,6 +1,6 @@
 import { createElement, escapeHtml, html, query } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
 import { clamp } from '../../../shared/numbers.js';
+import { icons } from '../icons/icons.js';
 import { boWindow } from '../window/window.js';
 import { runTerminalCommand } from './terminal-commands.js';
 

@@ -8,6 +8,10 @@
   display: block;
 }
 
+.solid {
+  stroke: none;
+}
+
 .fi {
   width: 14px;
   height: 14px;

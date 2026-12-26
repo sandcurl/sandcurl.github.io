@@ -1,10 +1,10 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { prefersReducedMotion } from '../../../shared/environment.js';
 import { createFace } from '../../../shared/eyes/faces.js';
-import { icons } from '../../../shared/icons.js';
 import { formatProperty } from '../../../shared/page/page-format.js';
 import { wait } from '../../../shared/timing.js';
 import { workspace } from '../../../shared/workspace/workspace.js';
+import { icons } from '../icons/icons.js';
 import { addedLine, removedLine } from '../review/diff-lines.js';
 import { openReview } from '../review/review-state.js';
 
@@ -76,14 +76,14 @@ export function createAnswer(session, message) {
         'div',
         'nest allow',
         html`
-          <p>
-            Edit <code>${workspace.pagePath}</code>?
-            <button class="rbtn">Deny</button>
-            <button class="rbtn hi">Allow</button>
-          </p>
+          <p>Edit <code>${workspace.pagePath}</code>?</p>
+          <div class="permissions">
+            <button class="rbtn hi">${icons.check}Allow</button>
+            <button class="rbtn">${icons.close}Deny</button>
+          </div>
         `,
       );
-      const [denyButton, allowButton] = queryAll('button', question);
+      const [allowButton, denyButton] = queryAll('button', question);
 
       return new Promise((resolve) => {
         const answer = (isAllowed) => {

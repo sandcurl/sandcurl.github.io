@@ -1,5 +1,5 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import { refreshEverything } from '../../../shared/page/page-file.js';
 import { baseName } from '../../../shared/paths.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
@@ -7,6 +7,7 @@ import { wait } from '../../../shared/timing.js';
 import { countChanges } from '../../../shared/workspace/diff.js';
 import { changedFiles, fileStatus, workspace } from '../../../shared/workspace/workspace.js';
 import { worktrees } from '../../../shared/workspace/worktrees.js';
+import { icons } from '../icons/icons.js';
 import { closeCard, showCard } from '../overlays/overlays.js';
 import { openReview, review } from '../review/review-state.js';
 import { boWindow } from '../window/window.js';

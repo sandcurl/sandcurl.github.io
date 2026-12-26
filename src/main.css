@@ -50,4 +50,5 @@
 @import './features/bo/skills/skills.css';
 @import './features/bo/settings/settings.css';
 @import './features/bo/search/search.css';
+@import './features/bo/quick-open/quick-open.css';
 @import './features/bo/terminal/terminal.css';

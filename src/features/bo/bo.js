@@ -8,6 +8,7 @@ import './project/project.js';
 import './changes/changes.js';
 import './review/review.js';
 import './search/search.js';
+import './quick-open/quick-open.js';
 import './terminal/terminal.js';
 import './skills/skills-dialog.js';
 import './settings/settings.js';

@@ -1,7 +1,7 @@
 import { query } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
 import { onRefresh } from '../../../shared/refresh.js';
 import { switchWorktree, worktrees } from '../../../shared/workspace/worktrees.js';
+import { icons } from '../icons/icons.js';
 import { SEPARATOR, showMenu } from '../overlays/overlays.js';
 import { boWindow } from '../window/window.js';
 
@@ -17,7 +17,7 @@ projectButton.onclick = () =>
     SEPARATOR,
     {
       label: 'Clone from GitHub',
-      icon: icons.chevronDown,
+      icon: icons.github,
       run: () => open(ORGANIZATION_URL, '_blank', 'noreferrer'),
     },
   ]);

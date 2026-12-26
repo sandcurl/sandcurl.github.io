@@ -1,6 +1,7 @@
 import { createCodeEditor } from '../../../shared/code-editor/code-editor.js';
 import { html, query } from '../../../shared/dom.js';
-import { icons, windowControls } from '../../../shared/icons.js';
+import { windowControls } from '../../../shared/icons.js';
+import { icons } from '../icons/icons.js';
 
 const LAYOUT_BUTTONS = [
   { layout: 'code', icon: icons.code, label: 'Code layout ⌘1' },
@@ -13,17 +14,20 @@ const renderLayoutButton = ({ layout, icon, label }) => html`
 `;
 
 const projectBar = html`
-  <div class="pill mid">
-    <button class="bproject" aria-label="Project">
-      ${icons.folder}<b>sandcurl</b>${icons.chevronDown}
-    </button>
-    <i>/</i>
-    <button class="bbranch" aria-label="Worktree">
-      ${icons.branch}<b></b>${icons.chevronDown}
-    </button>
-    <button class="count"></button>
-    <s></s>
-    <button class="bfind" aria-label="Search" title="Search">${icons.search}</button>
+  <div class="mid">
+    <div class="pill">
+      <button class="bproject" aria-label="Project">
+        ${icons.folder}<b>sandcurl</b>${icons.chevronDown}
+      </button>
+      <i>/</i>
+      <button class="bbranch" aria-label="Worktree">
+        ${icons.branch}<b></b>${icons.chevronDown}
+      </button>
+      <button class="count"></button>
+    </div>
+    <div class="pill">
+      <button class="bfind" aria-label="Search" title="Search ⌘K">${icons.search}</button>
+    </div>
   </div>
 `;
 
@@ -31,7 +35,7 @@ const toolButtons = html`
   <div class="pill">
     <button class="bterm-btn" aria-label="Terminal" title="Terminal">${icons.terminal}</button>
     <button class="bcube-btn" aria-label="Agents and skills" title="Agents and skills">
-      ${icons.cube}
+      ${icons.agent}
     </button>
     <button class="bgear-btn" aria-label="Settings" title="Settings">${icons.settings}</button>
   </div>
@@ -51,16 +55,7 @@ const titleBar = html`
 const filesPane = html`
   <section class="files">
     <div class="fbar">
-      <label class="find">
-        ${icons.search}
-        <input
-          type="search"
-          aria-label="Find a file"
-          placeholder="Find a file"
-          autocomplete="off"
-          spellcheck="false"
-        >
-      </label>
+      <button class="find" aria-expanded="false">${icons.search}Go to file</button>
       <button class="fhide" aria-label="Hide project tree" title="Hide project tree">
         ${icons.sidebar}
       </button>
@@ -91,7 +86,7 @@ const composerForm = html`
       maxlength="200"
       placeholder="Type / for commands"
     >
-    <button type="submit" class="bsend" aria-label="Send" disabled>${icons.enter}</button>
+    <button type="submit" class="bsend" aria-label="Send" disabled>${icons.arrowUp}</button>
   </form>
 `;
 

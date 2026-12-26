@@ -1,7 +1,8 @@
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import { baseName } from '../../../shared/paths.js';
 import { changedFiles, listFiles, workspace } from '../../../shared/workspace/workspace.js';
 import { openFile, openFileAtLine } from '../files/open-files.js';
+import { icons } from '../icons/icons.js';
 import { openReview } from '../review/review-state.js';
 import { startSessionAndFocus } from '../sessions/session-tabs.js';
 import { openSession, sessions } from '../sessions/sessions.js';
@@ -14,7 +15,7 @@ const includesText = (text, searchText) => text.toLowerCase().includes(searchTex
 
 function findFiles(searchText, scope) {
   const changed = changedFiles();
-  const suggestsChanged = !searchText && changed.length > 0;
+  const isSuggested = (path) => !searchText && changed.includes(path);
 
   const isMatch = (path) => {
     if (searchText) return includesText(path, searchText);
@@ -24,9 +25,10 @@ function findFiles(searchText, scope) {
 
   return listFiles()
     .filter(isMatch)
+    .sort((first, second) => isSuggested(second) - isSuggested(first))
     .map((path) => ({
       scope: 'Files',
-      group: suggestsChanged ? 'Agent changed' : 'Files',
+      group: isSuggested(path) ? 'Agent changed' : 'Files',
       icon: fileIcon(path),
       title: baseName(path),
       detail: path,
@@ -45,7 +47,7 @@ function findCode(searchText) {
       return {
         scope: 'Code',
         group: 'In code',
-        icon: icons.sliders,
+        icon: icons.codeLines,
         title: line.trim(),
         detail: `${baseName(path)}:${index + 1}`,
         path,
@@ -72,11 +74,13 @@ const findSessions = (searchText) =>
 function findCommands(searchText) {
   const commands = [
     {
+      icon: icons.plus,
       title: 'New session',
       detail: 'Start a fresh task in this project',
       run: startSessionAndFocus,
     },
     {
+      icon: icons.review,
       title: 'Review changes',
       detail: `${changedFiles().length} files changed`,
       run: openReview,
@@ -88,7 +92,6 @@ function findCommands(searchText) {
     .map((command) => ({
       scope: 'Commands',
       group: 'Commands',
-      icon: icons.prompt,
       ...command,
     }));
 }

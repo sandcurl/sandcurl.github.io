@@ -42,6 +42,9 @@
   flex: 1;
   min-width: 0;
   margin: 0;
+  padding: 4px 8px;
+  color: #8f8f8f;
+  cursor: text;
 }
 
 .fbar button {

@@ -1,8 +1,9 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import { baseName } from '../../../shared/paths.js';
 import { onRefresh } from '../../../shared/refresh.js';
 import { updateTabStrip } from '../../../shared/tab-strip.js';
+import { icons } from '../icons/icons.js';
 import { layout, toggleFiles } from '../layout/layout.js';
 import { closeReview, review } from '../review/review-state.js';
 import { boWindow, editor } from '../window/window.js';
@@ -18,7 +19,7 @@ const showFilesButton = html`
 
 const reviewTab = html`
   <span class="sel">
-    <button>${icons.diff}Changes</button>
+    <button>${icons.review}Changes</button>
     <button class="x rx" aria-label="Close Changes">${icons.close}</button>
   </span>
 `;

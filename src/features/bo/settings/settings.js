@@ -1,5 +1,4 @@
 import { html, query, queryAll } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
 import {
   AGENTS,
   defaultOptions,
@@ -7,6 +6,7 @@ import {
   PERMISSIONS,
   REASONING_LEVELS,
 } from '../agent/agent-options.js';
+import { icons } from '../icons/icons.js';
 import { closeButton, showChoices, showDialog } from '../overlays/overlays.js';
 import { boWindow, editor } from '../window/window.js';
 import { renderSegments } from './segments.js';

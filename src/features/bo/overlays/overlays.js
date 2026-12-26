@@ -1,8 +1,8 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { onEscape } from '../../../shared/escape-key.js';
-import { icons } from '../../../shared/icons.js';
 import { leavingTool } from '../../../shared/navigation.js';
 import { clamp } from '../../../shared/numbers.js';
+import { icons } from '../icons/icons.js';
 import { boWindow } from '../window/window.js';
 
 const WINDOW_MARGIN = 8;

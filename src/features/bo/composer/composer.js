@@ -1,9 +1,10 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { isTouchDevice } from '../../../shared/environment.js';
-import { fileIcon, icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import { toolWindowOpened } from '../../../shared/navigation.js';
 import { listFiles } from '../../../shared/workspace/workspace.js';
 import { askAgent } from '../agent/ask-agent.js';
+import { icons } from '../icons/icons.js';
 import { closeMenu, firstMenuButton, isMenuOpen, showMenu } from '../overlays/overlays.js';
 import { agentStatusChanged, sessions, sessionsChanged } from '../sessions/sessions.js';
 import { kit } from '../skills/kit.js';
@@ -19,8 +20,8 @@ const queueElement = query('.queue', boWindow);
 const focusInput = () => messageInput.focus({ preventScroll: true });
 
 function sendButtonState(isBusy, hasText) {
-  if (!isBusy) return { label: 'Send', icon: icons.enter };
-  if (hasText) return { label: 'Queue', icon: icons.enter };
+  if (!isBusy) return { label: 'Send', icon: icons.arrowUp };
+  if (hasText) return { label: 'Queue', icon: icons.arrowUp };
 
   return { label: 'Stop', icon: '<i class="stop"></i>' };
 }
@@ -114,7 +115,7 @@ addButton.onclick = () =>
     [
       'Add to message',
       { label: 'Files or folders', icon: icons.file, run: showFileMenu },
-      { label: 'Skill', icon: icons.sparkle, run: startSkillCommand },
+      { label: 'Skill', icon: icons.skill, run: startSkillCommand },
     ],
     { opensUpwards: true },
   );

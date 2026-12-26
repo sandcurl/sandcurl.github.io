@@ -56,6 +56,10 @@
   color: #ececec;
 }
 
+.bbar > .mid {
+  gap: 6px;
+}
+
 .bbar > :last-child {
   justify-content: flex-end;
 }
@@ -77,13 +81,6 @@
 .pill i {
   font-style: normal;
   color: #6f6f6f;
-}
-
-.pill s {
-  width: 1px;
-  height: 16px;
-  background: #333;
-  flex: none;
 }
 
 .pill .bproject .ic:last-child,

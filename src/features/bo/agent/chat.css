@@ -139,5 +139,13 @@
 }
 
 .allow p {
+  display: block;
   color: #ececec;
+  overflow-wrap: anywhere;
+}
+
+.permissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }

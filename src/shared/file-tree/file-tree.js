@@ -27,7 +27,7 @@ function renderFile(path, depth, { currentFile, showsStatus }) {
   `;
 }
 
-function renderFolder(path, depth, isOpen) {
+function renderFolder(path, depth, isOpen, chevrons) {
   return html`
     <button
       class="dir"
@@ -35,28 +35,26 @@ function renderFolder(path, depth, isOpen) {
       data-d="${escapeHtml(path)}"
       aria-expanded="${String(isOpen)}"
     >
-      ${isOpen ? icons.chevronDown : icons.chevronRight}
+      ${isOpen ? chevrons.chevronDown : chevrons.chevronRight}
       ${escapeHtml(baseName(path))}
     </button>
   `;
 }
 
 export function renderFileTree(host, options) {
-  const { collapsedFolders, filter = '', hidden, ignored, onOpen, onContextMenu } = options;
-  const searchText = filter.trim().toLowerCase();
-
-  const paths = listPaths({ hidden, ignored }).filter((path) =>
-    baseName(path.replace(/\/$/, '')).toLowerCase().includes(searchText),
-  );
+  const { collapsedFolders, chevrons = icons, hidden, ignored, onOpen, onContextMenu } = options;
+  const paths = listPaths({ hidden, ignored });
 
   const renderLevel = (parent, depth) => {
     const { folders, files } = folderContents(paths, parent);
 
     const folderRows = folders.map((name) => {
       const path = joinPath(parent, name);
-      const isOpen = searchText !== '' || !collapsedFolders.has(path);
+      const isOpen = !collapsedFolders.has(path);
 
-      return renderFolder(path, depth, isOpen) + (isOpen ? renderLevel(path, depth + 1) : '');
+      return (
+        renderFolder(path, depth, isOpen, chevrons) + (isOpen ? renderLevel(path, depth + 1) : '')
+      );
     });
 
     const fileRows = files

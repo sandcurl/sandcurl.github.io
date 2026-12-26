@@ -1,9 +1,9 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { isTouchDevice } from '../../../shared/environment.js';
 import { createFace, resumeFace } from '../../../shared/eyes/faces.js';
-import { icons } from '../../../shared/icons.js';
 import { navigation } from '../../../shared/navigation.js';
 import { updateTabStrip } from '../../../shared/tab-strip.js';
+import { icons } from '../icons/icons.js';
 import { showMenu } from '../overlays/overlays.js';
 import { boWindow, messageForm, messageInput } from '../window/window.js';
 import { exportSession } from './export-session.js';
@@ -42,7 +42,7 @@ const actionsMarkup = html`
     <button class="new" aria-label="New session" title="New session">${icons.plus}</button>
     <s></s>
     <button class="btune" aria-label="Session options" title="Session options">
-      ${icons.sliders}
+      ${icons.switches}
     </button>
     <button class="bmore" aria-label="More" title="More">${icons.dots}</button>
   </div>
@@ -77,13 +77,13 @@ function showMoreMenu(opener) {
 
   const archiveItem = {
     label: 'Archive',
-    icon: icons.cube,
+    icon: icons.archive,
     run: () => closeSession(session),
   };
 
   showMenu(opener, [
     { label: 'Rename', icon: icons.pencil, run: () => startRenaming(session) },
-    { label: 'Export transcript', icon: icons.arrowUp, run: () => exportSession(session) },
+    { label: 'Export transcript', icon: icons.download, run: () => exportSession(session) },
     ...(hasOnlyEmptySession() ? [] : [archiveItem]),
   ]);
 }
