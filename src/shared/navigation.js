@@ -6,9 +6,9 @@ import { createSignal } from './signal.js';
 
 const TITLES = {
   '': 'Sandcurl: a small developer tools studio',
-  tie: 'tie — Sandcurl',
-  polypary: 'Polypary — Sandcurl',
-  bo: 'Bo — Sandcurl',
+  tie: 'tie — a mouse-driven code editor for your terminal',
+  polypary: 'Polypary — your code as a graph, in the order it runs',
+  bo: 'Bo — an editor when you want one, and an agent when you don’t',
 };
 
 export const navigation = { tool: '' };
