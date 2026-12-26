@@ -1,5 +1,6 @@
 import { html, query, queryAll } from '../../../shared/dom.js';
-import { icons, windowControls } from '../../../shared/icons.js';
+import { windowControls } from '../../../shared/icons.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { graphMarkup, legendMarkup } from '../graph/graph-markup.js';
 
 const sidebar = html`
@@ -16,11 +17,11 @@ const sidebar = html`
 
 const actions = html`
   <div class="pactions">
-    <button class="popen" aria-label="Open file" title="Open file">${icons.openFile}</button>
+    <button class="popen" aria-label="Open file" title="Open file">${icons.file}</button>
     <button class="zout" aria-label="Zoom out" title="Zoom out">${icons.minus}</button>
     <button class="zin" aria-label="Zoom in" title="Zoom in">${icons.plus}</button>
     <button class="zfit" aria-label="Show everything" title="Show everything">
-      ${icons.expand}
+      ${icons.fit}
     </button>
   </div>
 `;

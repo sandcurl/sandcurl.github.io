@@ -2,8 +2,8 @@ import { createElement, escapeHtml, html, query, queryAll } from '../../../share
 import { isTouchDevice } from '../../../shared/environment.js';
 import { createFace, resumeFace } from '../../../shared/eyes/faces.js';
 import { navigation } from '../../../shared/navigation.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { updateTabStrip } from '../../../shared/tab-strip.js';
-import { icons } from '../icons/icons.js';
 import { showMenu } from '../overlays/overlays.js';
 import { boWindow, messageForm, messageInput } from '../window/window.js';
 import { exportSession } from './export-session.js';

@@ -1,8 +1,8 @@
 import { fileIcon } from '../../../shared/icons.js';
 import { baseName } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { changedFiles, listFiles, workspace } from '../../../shared/workspace/workspace.js';
 import { openFile, openFileAtLine } from '../files/open-files.js';
-import { icons } from '../icons/icons.js';
 import { openReview } from '../review/review-state.js';
 import { startSessionAndFocus } from '../sessions/session-tabs.js';
 import { openSession, sessions } from '../sessions/sessions.js';

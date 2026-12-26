@@ -1,9 +1,9 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { fileIcon } from '../../../shared/icons.js';
 import { baseName } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { onRefresh } from '../../../shared/refresh.js';
 import { updateTabStrip } from '../../../shared/tab-strip.js';
-import { icons } from '../icons/icons.js';
 import { layout, toggleFiles } from '../layout/layout.js';
 import { closeReview, review } from '../review/review-state.js';
 import { boWindow, editor } from '../window/window.js';

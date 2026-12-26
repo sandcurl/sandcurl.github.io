@@ -1,7 +1,7 @@
 import { query } from '../../../shared/dom.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { onRefresh } from '../../../shared/refresh.js';
 import { switchWorktree, worktrees } from '../../../shared/workspace/worktrees.js';
-import { icons } from '../icons/icons.js';
 import { SEPARATOR, showMenu } from '../overlays/overlays.js';
 import { boWindow } from '../window/window.js';
 

@@ -1,8 +1,9 @@
 import { html, query, queryAll } from '../../../shared/dom.js';
-import { icons } from '../../../shared/icons.js';
+import { fileIcon } from '../../../shared/icons.js';
 import { navigation } from '../../../shared/navigation.js';
 import { pageChanged } from '../../../shared/page/page.js';
 import { baseName } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { pathsMoved, workspace } from '../../../shared/workspace/workspace.js';
 import { playGraph, stopGraph } from '../graph/playback.js';
 import { clearSelection } from '../graph/selection.js';
@@ -16,7 +17,7 @@ export const graphFiles = {
   tabs: [workspace.graphPath],
 };
 
-const fileLabel = (path) => icons.typescript + baseName(path);
+const fileLabel = (path) => fileIcon(path) + baseName(path);
 
 const renderFile = (path) => html`
   <button class="pfile" data-pf="${path}" aria-current="${String(path === graphFiles.current)}">

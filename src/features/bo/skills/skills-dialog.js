@@ -1,5 +1,5 @@
 import { escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
-import { icons } from '../icons/icons.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { closeButton, closeOverlays, showDialog } from '../overlays/overlays.js';
 import { boWindow } from '../window/window.js';
 import { isNameTaken, kit } from './kit.js';

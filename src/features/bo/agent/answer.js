@@ -2,9 +2,9 @@ import { createElement, escapeHtml, html, query, queryAll } from '../../../share
 import { prefersReducedMotion } from '../../../shared/environment.js';
 import { createFace } from '../../../shared/eyes/faces.js';
 import { formatProperty } from '../../../shared/page/page-format.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { wait } from '../../../shared/timing.js';
 import { workspace } from '../../../shared/workspace/workspace.js';
-import { icons } from '../icons/icons.js';
 import { addedLine, removedLine } from '../review/diff-lines.js';
 import { openReview } from '../review/review-state.js';
 

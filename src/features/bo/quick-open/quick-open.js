@@ -1,8 +1,8 @@
 import { createElement, escapeHtml, html, query, queryAll } from '../../../shared/dom.js';
 import { onEscape } from '../../../shared/escape-key.js';
 import { parentFolder } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { fileStatus } from '../../../shared/workspace/workspace.js';
-import { icons } from '../icons/icons.js';
 import { findResults } from '../search/search-results.js';
 import { boWindow } from '../window/window.js';
 

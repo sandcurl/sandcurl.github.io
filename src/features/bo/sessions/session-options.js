@@ -1,6 +1,6 @@
 import { html, query, queryAll } from '../../../shared/dom.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { AGENTS, MODELS, PERMISSIONS, REASONING_LEVELS } from '../agent/agent-options.js';
-import { icons } from '../icons/icons.js';
 import { closeButton, showCard, showChoices } from '../overlays/overlays.js';
 import { renderSegments } from '../settings/segments.js';
 import { sessions } from './sessions.js';

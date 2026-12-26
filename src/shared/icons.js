@@ -31,19 +31,15 @@ export const icons = {
   branch: lineIcon(
     'M4 5.500v5M4 5.500a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400zM4 13.900a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400zM12 5.500a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400zM12 5.500v1a2 2 0 0 1-2 2H4',
   ),
-  sidebar: lineIcon('M2 3h12v10H2zM6 3v10'),
   expand: lineIcon('M9 3h4v4M7 13H3V9M13 3L9 7M3 13l4-4'),
   prompt: lineIcon('M3 4l4 4-4 4M8.500 12.500H13'),
   code: lineIcon('M5.500 4.500L2 8l3.500 3.500M10.500 4.500L14 8l-3.500 3.500M9 3.500l-2 9'),
   search: lineIcon('M7 11.500a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zM10.500 10.500L14 14'),
-  plus: lineIcon('M8 3v10M3 8h10'),
   arrowLeft: lineIcon('M13 8H3M7 4L3 8l4 4'),
   eye: lineIcon(
     'M1.500 8S4 3.500 8 3.500 14.500 8 14.500 8 12 12.500 8 12.500 1.500 8 1.500 8zM8 9.800a1.800 1.800 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z',
   ),
   file: lineIcon('M4 2h5l3 3v9H4zM9 2v3h3'),
-  openFile: lineIcon('M7 3H3v10h10V9M9.500 2.500h4v4M13.500 2.500L7.500 8.500'),
-  minus: lineIcon('M3 8h10'),
 };
 
 const plainFileIcon = icons.file.replace('class="ic"', 'class="ic fi"');

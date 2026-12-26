@@ -1,8 +1,8 @@
 import { escapeHtml, query } from '../../../shared/dom.js';
 import { fileIcon } from '../../../shared/icons.js';
 import { ancestorFolders, baseName } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { onRefresh } from '../../../shared/refresh.js';
-import { icons } from '../icons/icons.js';
 import { review } from '../review/review-state.js';
 import { boWindow, editor } from '../window/window.js';
 

@@ -1,7 +1,7 @@
 import { createCodeEditor } from '../../../shared/code-editor/code-editor.js';
 import { html, query } from '../../../shared/dom.js';
 import { windowControls } from '../../../shared/icons.js';
-import { icons } from '../icons/icons.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 
 const LAYOUT_BUTTONS = [
   { layout: 'code', icon: icons.code, label: 'Code layout ⌘1' },

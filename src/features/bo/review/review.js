@@ -8,10 +8,10 @@ import {
 } from '../../../shared/page/page-file.js';
 import { formatProperty } from '../../../shared/page/page-format.js';
 import { page } from '../../../shared/page/page.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
 import { changedLines, countChanges } from '../../../shared/workspace/diff.js';
 import { changedFiles, workspace } from '../../../shared/workspace/workspace.js';
-import { icons } from '../icons/icons.js';
 import { reviewPane } from '../window/window.js';
 import { addedLine, removedLine } from './diff-lines.js';
 import { review } from './review-state.js';

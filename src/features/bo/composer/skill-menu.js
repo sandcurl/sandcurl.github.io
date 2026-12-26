@@ -1,4 +1,4 @@
-import { icons } from '../icons/icons.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { closeMenu, showMenu } from '../overlays/overlays.js';
 import { enabledSkills } from '../skills/kit.js';
 import { messageForm, messageInput } from '../window/window.js';

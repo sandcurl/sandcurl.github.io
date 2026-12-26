@@ -3,10 +3,10 @@ import { query } from '../../../shared/dom.js';
 import { createFileOperations, removePath } from '../../../shared/file-tree/file-operations.js';
 import { renderFileTree } from '../../../shared/file-tree/file-tree.js';
 import { ancestorFolders, parentFolder } from '../../../shared/paths.js';
+import { icons } from '../../../shared/pierre-icons/pierre-icons.js';
 import { onRefresh, refreshWindows } from '../../../shared/refresh.js';
 import { isProtected, listPaths, pathsMoved } from '../../../shared/workspace/workspace.js';
 import { openFile } from '../files/open-files.js';
-import { icons } from '../icons/icons.js';
 import { SEPARATOR, showMenu } from '../overlays/overlays.js';
 import { boWindow, editor } from '../window/window.js';
 
