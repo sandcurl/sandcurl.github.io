@@ -11,13 +11,13 @@ const LAYOUT_BY_KEY = {
 
 export const layout = {
   name: 'both',
-  showsFiles: false,
+  showsFiles: true,
 };
 
 const panes = query('.bo', boWindow);
 const buttons = queryAll('.layouts button', boWindow);
 
-const showsFilesByDefault = (name) => (name === 'both' ? layout.showsFiles : name === 'code');
+const showsFilesByDefault = (name) => name !== 'talk';
 
 export function setLayout(name, showsFiles = showsFilesByDefault(name)) {
   layout.name = name;
