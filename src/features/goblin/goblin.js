@@ -52,8 +52,8 @@ const goblinWindow = query('#w-goblin');
 
 goblinWindow.innerHTML = html`
   <div class="gpanels">
-    <section class="gpanel" aria-label="page.goblin">
-      <header>${windowControls}<h2>page.goblin</h2><b>${GOBLIN_LINES.length} lines</b></header>
+    <section class="gpanel" aria-label=".goblin/page.goblin">
+      <header>${windowControls}<h2>.goblin/page.goblin</h2><b>${GOBLIN_LINES.length} lines</b></header>
       <div class="gcode">${goblinCode}</div>
     </section>
     <section class="gpanel" aria-label="page.go">
